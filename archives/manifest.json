@@ -164,9 +164,16 @@
     },
     {
       "no": 23,
-      "filename": "index.html",
+      "filename": "20261123.html",
       "headline": "주차 문제, 시민의 불편이 출발점입니다 · 딥페이크 처벌 강화 이슈&토론",
       "date": "2026년 11월 23일",
+      "en_filename": "en_20261123.html"
+    },
+    {
+      "no": 24,
+      "filename": "index.html",
+      "headline": "사계절 관광, 체류를 늘려야 소비가 늡니다 · 기본소득 전면 도입 이슈&토론",
+      "date": "2026년 11월 30일",
       "en_filename": "en.html"
     }
   ]
