@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>설악시민뉴스 — 자유·정의·사랑의 시민언론 | 제24호</title>
+<meta name="description" content="강원 설악권(속초·고성·양양·인제) 시민을 위한 독립 주간 인터넷 신문. 제24호(2026.11.30) — 사계절 관광, 체류를 늘려야 소비가 늡니다 사설, 대법원장 탄핵·외교안보 개각·교육부 장관 사퇴·여야 내홍 사설 분석, 한국갤럽 제684호·NBS 제193호 여론동향, 기본소득 전면 도입 이슈&토론.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="설악시민뉴스">
+<meta property="og:url" content="https://seorakcitizennews.kr">
+<meta property="og:title" content="설악시민뉴스 제24호 — 사계절 관광, 체류를 늘려야 소비가 늡니다">
+<meta property="og:description" content="사계절 관광 사설, 대법원장 탄핵·증시 급락 사설 분석(反求諸己), 한국갤럽 제684호·NBS 제193호, 기본소득 전면 도입 이슈&토론까지 매주 월요일 발행.">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a2744">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="설악시민뉴스">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- ===== GoatCounter 접속 통계 =====
+     ① goatcounter.com 무료 가입
+     ② Code 입력: seorakcitizennews
+     ③ 아래 두 줄이 자동으로 작동 시작
+     ================================================ -->
+<script data-goatcounter="https://seorakcitizennews.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+<script>
+
+/* ── 아카이브 기능 ── */
+function toggleArchive() {
+  const panel = document.getElementById('archive-panel');
+  const overlay = document.getElementById('archive-overlay');
+  const isOpen = panel.classList.contains('on');
+  if (isOpen) {
+    panel.classList.remove('on');
+    overlay.classList.remove('on');
+    document.body.style.overflow = '';
+  } else {
+    panel.classList.add('on');
+    overlay.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    loadArchive();
+  }
+}
+
+async function loadArchive() {
+  const listEl = document.getElementById('archive-list');
+  // 이미 로드됐으면 스킵
+  if (listEl.querySelector('.archive-item')) return;
+
+  try {
+    // GitHub raw 경로에서 manifest.json 로드
+    const res = await fetch('/archives/manifest.json');
+    if (!res.ok) throw new Error('manifest 없음');
+    const manifest = await res.json();
+
+    if (!manifest.issues || manifest.issues.length === 0) {
+      listEl.innerHTML = '<div class="archive-loading">아직 지난 호가 없습니다.</div>';
+      return;
+    }
+
+    // 최신호 먼저 (역순)
+    const sorted = [...manifest.issues].reverse();
+    listEl.innerHTML = sorted.map(issue => {
+      const isCurrent = issue.filename === 'index.html';
+      const enHref = issue.en_filename
+        ? (issue.en_filename === 'en.html' ? 'en.html' : 'archives/' + issue.en_filename)
+        : null;
+      return `
+        <a class="archive-item${isCurrent ? ' current' : ''}"
+           href="${isCurrent ? './' : 'archives/' + issue.filename}">
+          <div class="archive-num">
+            ${isCurrent ? '현재호' : (typeof issue.no === 'string' ? issue.no : '제' + issue.no + '호')}
+            ${isCurrent ? '<span class="archive-badge">최신</span>' : ''}
+          </div>
+          <div class="archive-headline">${issue.headline}</div>
+          <div class="archive-date">${issue.date}</div>
+        </a>
+        ${enHref ? `<a class="archive-en-link" href="${enHref}">🌐 English</a>` : ''}`;
+    }).join('');
+  } catch(e) {
+    // manifest가 없을 때 — 최신호만 표시
+    listEl.innerHTML = `
+      <a class="archive-item current" href="./">
+        <div class="archive-num">제24호 <span class="archive-badge">최신</span></div>
+        <div class="archive-headline">사계절 관광, 체류를 늘려야 소비가 늡니다 · 기본소득 전면 도입 이슈&토론</div>
+        <div class="archive-date">2026년 11월 30일</div>
+      </a>
+      <a class="archive-en-link" href="en.html">🌐 English</a>
+      <div class="archive-loading" style="font-size:11px;margin-top:8px;">
+        지난 호는 발행 후 순차적으로 등록됩니다.
+      </div>`;
+  }
+}
+
+// ESC 키로 패널 닫기
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const panel = document.getElementById('archive-panel');
+    if (panel.classList.contains('on')) toggleArchive();
+  }
+});
+
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; }
+
+:root {
+  --navy: #1a2744;
+  --navy-dark: #0f1929;
+  --navy-mid: #2c3e6b;
+  --gold: #c8973a;
+  --gold-light: #e8b85a;
+  --red: #c0392b;
+  --green: #27ae60;
+  --blue-chart: #2980b9;
+  --text-dark: #1a1a1a;
+  --text-mid: #444;
+  --text-light: #777;
+  --border: #ddd;
+  --bg: #f5f3ef;
+  --bg-white: #ffffff;
+  --max-w: 720px;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--navy-dark);
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  padding: 6px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.topbar-links { display: flex; gap: 12px; }
+.topbar-links a { color: rgba(255,255,255,0.6); }
+.topbar-links a:hover { color: var(--gold-light); }
+
+/* ── PDF 다운로드 바 (마스트헤드 바로 아래) ── */
+.pdf-download-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--navy-mid);
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding: 9px 16px;
+  text-align: center;
+}
+.pdf-download-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.pdf-download-bar a:hover { color: #fff; }
+.pdf-download-bar .pdf-icon { font-size: 14px; }
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: var(--navy);
+  padding: 20px 16px 16px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+.masthead-logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+.masthead-logo span { color: var(--gold); }
+.masthead-en {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+@media (max-width: 480px) {
+  .masthead-en { font-size: 10px; letter-spacing: 2.5px; }
+}
+@media (min-width: 900px) {
+  .masthead-en { font-size: 14px; letter-spacing: 4.5px; }
+}
+.masthead-tagline {
+  color: rgba(255,255,255,0.92);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.masthead-date {
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--navy-mid);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav ul {
+  display: flex;
+  list-style: none;
+  white-space: nowrap;
+  padding: 0 8px;
+  min-width: max-content;
+}
+nav li a {
+  display: block;
+  padding: 12px 12px;
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+  position: relative;
+}
+nav li a:hover, nav li a.active {
+  color: #fff;
+}
+nav li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+}
+.nav-desc {
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  display: block;
+  font-weight: 300;
+  margin-top: 1px;
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  padding: 7px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+.ticker-label {
+  background: #8e1a10;
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ticker-scroll { flex: 1; overflow: hidden; padding: 0 10px; }
+.ticker-inner {
+  display: flex;
+  gap: 50px;
+  animation: ticker 40s linear infinite;
+  white-space: nowrap;
+}
+.ticker-inner span::before { content: '◆ '; font-size: 8px; opacity: 0.7; }
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SECTIONS ── */
+.section {
+  background: var(--bg-white);
+  margin: 0 0 8px 0;
+  border-left: 3px solid var(--navy);
+}
+.section.gold-border { border-left-color: var(--gold); }
+.section.red-border { border-left-color: var(--red); }
+.section.green-border { border-left-color: var(--green); }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px 12px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--border);
+  background: #fafafa;
+}
+.section-header:hover { background: #f0f0f0; }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.section-title .s-badge {
+  background: var(--navy);
+  color: #fff;
+  font-size: 9px;
+  padding: 2px 6px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+}
+.section-title .s-badge.gold { background: var(--gold); }
+.section-title .s-badge.red { background: var(--red); }
+.section-title .s-badge.green { background: var(--green); }
+.section-desc {
+  font-size: 10px;
+  color: var(--text-light);
+  font-weight: 300;
+}
+.toggle-icon {
+  font-size: 16px;
+  color: var(--text-light);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.section.collapsed .toggle-icon { transform: rotate(-90deg); }
+.section-body {
+  padding: 16px;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+.section.collapsed .section-body {
+  display: none;
+}
+
+/* ── ARTICLE ── */
+.article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.article:last-child { border-bottom: none; padding-bottom: 0; }
+.article:first-child { padding-top: 0; }
+.article-cat {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.article-cat.gold { color: var(--gold); }
+.article-cat.green { color: var(--green); }
+.article-cat.blue { color: var(--blue-chart); }
+.article-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.article-body {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.85;
+}
+.article-body p { margin-bottom: 10px; }
+.article-body p:last-child { margin-bottom: 0; }
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ── EDITOR LETTER ── */
+.editor-letter {
+  background: var(--navy);
+  color: #fff;
+  padding: 20px;
+  border-radius: 2px;
+}
+.editor-letter-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.editor-letter-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.85);
+}
+.editor-letter-body p { margin-bottom: 10px; }
+.editor-letter-sig {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-align: right;
+}
+
+
+/* ── CHART / DATA VIZ ── */
+.chart-wrap {
+  margin: 14px 0;
+  background: #f8f8f8;
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 2px;
+}
+.chart-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+.chart-source {
+  font-size: 10px;
+  color: var(--text-light);
+  margin-top: 10px;
+}
+
+/* Bar chart */
+.bar-item { margin-bottom: 10px; }
+.bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 4px;
+}
+.bar-pct { font-weight: 700; color: var(--navy); }
+.bar-track { height: 10px; background: #e0e0e0; border-radius: 3px; overflow: hidden; }
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1.2s ease;
+}
+.bar-fill.navy { background: var(--navy); }
+.bar-fill.gold { background: var(--gold); }
+.bar-fill.red { background: var(--red); }
+.bar-fill.green { background: var(--green); }
+.bar-fill.blue { background: var(--blue-chart); }
+.bar-fill.gray { background: #999; }
+.bar-fill.lightblue { background: #5dade2; }
+
+/* Donut / Pie summary */
+.donut-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.donut-item {
+  flex: 1;
+  min-width: 80px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  padding: 12px 10px;
+  text-align: center;
+  border-radius: 2px;
+}
+.donut-val {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.donut-val.navy { color: var(--navy); }
+.donut-val.red { color: var(--red); }
+.donut-val.gold { color: var(--gold); }
+.donut-val.green { color: var(--green); }
+.donut-val.gray { color: #999; }
+.donut-label {
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+
+/* Timeline/trend */
+.trend-chart {
+  position: relative;
+  height: 80px;
+  margin: 10px 0;
+}
+.trend-svg { width: 100%; height: 100%; }
+
+/* Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.data-table th {
+  background: var(--navy);
+  color: #fff;
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+}
+.data-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-mid);
+}
+.data-table tr:nth-child(even) td { background: #f9f9f9; }
+.data-table .highlight { color: var(--red); font-weight: 700; }
+.data-table .positive { color: var(--green); font-weight: 700; }
+
+/* Opinion quote */
+.opinion-block {
+  border-left: 3px solid var(--gold);
+  padding: 12px 16px;
+  background: #fffcf5;
+  margin: 10px 0;
+}
+.opinion-block blockquote {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+.opinion-attribution {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 8px;
+}
+
+/* Newspaper list items */
+.paper-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.paper-row:last-child { border-bottom: none; }
+.paper-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 55px;
+}
+.paper-summary {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  flex: 1;
+}
+.paper-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.paper-tag.con { background: #fdecea; color: var(--red); }
+.paper-tag.pro { background: #e8f4fd; color: var(--blue-chart); }
+.paper-tag.neutral { background: #f0f0f0; color: #666; }
+
+/* Notice list */
+.notice-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.notice-item:last-child { border-bottom: none; }
+.notice-item .n-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 3px;
+}
+.notice-item .n-meta {
+  font-size: 11px;
+  color: var(--text-light);
+}
+.notice-badge {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.notice-badge.new { background: var(--red); }
+
+
+
+
+/* Week badge */
+.week-info {
+  background: #f0f4ff;
+  border: 1px solid #c5d3f0;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  color: var(--navy-mid);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.week-info span { font-weight: 700; }
+
+/* ── NEWS TAB ── */
+.news-tab-wrap {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.news-tab-wrap::-webkit-scrollbar { display: none; }
+.news-tab {
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.news-tab:hover { color: var(--text-dark); }
+.news-tab.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 700; }
+.news-tab.active.tab-sokcho { color: var(--blue-chart); border-bottom-color: var(--blue-chart); }
+.news-tab.active.tab-goseong { color: var(--green); border-bottom-color: var(--green); }
+.news-tab.active.tab-yangyang { color: var(--gold); border-bottom-color: var(--gold); }
+.news-tab.active.tab-inje { color: #7b4fa6; border-bottom-color: #7b4fa6; }
+
+/* ── 기사 출처 표시 ── */
+.news-source {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--text-light);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 7px;
+  margin-top: 3px;
+}
+.notice-source {
+  font-size: 10px;
+  color: var(--text-light);
+  margin-top: 4px;
+  padding-left: 2px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-dark);
+  color: rgba(255,255,255,0.45);
+  padding: 24px 16px 16px;
+  border-top: 3px solid var(--gold);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.footer-logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.footer-logo span { color: var(--gold); }
+.footer-principle {
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 14px;
+  font-size: 11px;
+}
+.footer-rule {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 14px;
+}
+
+
+
+
+/* ── RESPONSIVE TWEAKS ── */
+@media (max-width: 480px) {
+  .masthead-logo { font-size: 32px; }
+  .article-title { font-size: 16px; }
+  .donut-val { font-size: 22px; }
+}
+
+/* ── PUBLISH SCHEDULE BADGE ── */
+.schedule-strip {
+  background: var(--navy-mid);
+  padding: 8px 16px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.schedule-strip::-webkit-scrollbar { display: none; }
+.sch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+  background: rgba(255,255,255,0.07);
+  padding: 6px 10px;
+  border-radius: 3px;
+  border-top: 2px solid rgba(255,255,255,0.2);
+}
+.sch-day {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.sch-content {
+  font-size: 9px;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ── 독자 현황 띠 ── */
+#stats-strip {
+  background: var(--navy);
+  border-top: 2px solid var(--gold);
+  padding: 11px 20px;
+}
+.quote-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.quote-strip-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--gold);
+  white-space: nowrap;
+  padding-right: 12px;
+  text-transform: uppercase;
+}
+.quote-strip-divider {
+  display: inline-block;
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,0.2);
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+.quote-strip-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.92);
+  font-style: italic;
+  margin-right: 10px;
+  line-height: 1.4;
+}
+.quote-strip-source {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .quote-strip-text { font-size: 12px; }
+  .quote-strip-divider { display: none; }
+}
+
+/* ── 팝업 모달 ── */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 2000;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.modal-bg.on {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.modal-box {
+  background: #fff;
+  max-width: 680px;
+  width: 100%;
+  margin: auto;
+  border-top: 4px solid var(--navy);
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.modal-hd {
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.modal-cat {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 7px;
+}
+.modal-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  padding-right: 40px;
+}
+.modal-meta {
+  font-size: 11px;
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-between;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: 1px solid var(--border);
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  color: var(--text-light);
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+.modal-close:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.modal-body {
+  padding: 20px 24px 28px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-mid);
+}
+.modal-body p { margin-bottom: 12px; }
+.modal-body p:last-child { margin-bottom: 0; }
+.modal-body strong { color: var(--text-dark); }
+.modal-body .chart-wrap { margin: 14px 0; }
+
+/* 전문보기 버튼 */
+.read-more-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-family: inherit;
+  background: none;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.read-more-btn:hover { background: var(--navy); color: #fff; }
+@media (max-width: 480px) {
+  .modal-title { font-size: 17px; }
+  .modal-body { padding: 16px 16px 24px; }
+  .modal-hd { padding: 16px 16px 12px; }
+}
+
+/* ── 아카이브 트리거 ── */
+.archive-trigger {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.7);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.archive-trigger:hover { background: rgba(255,255,255,0.1); color: var(--gold-light); }
+
+/* ── 아카이브 패널 ── */
+.archive-panel {
+  display: none;
+  position: fixed;
+  top: 0; right: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--navy-dark);
+  border-left: 3px solid var(--gold);
+  z-index: 1500;
+  overflow-y: auto;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.5);
+}
+.archive-panel.on { display: block; }
+.archive-inner { padding: 0 0 40px; }
+.archive-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: sticky;
+  top: 0;
+  background: var(--navy-dark);
+}
+.archive-title {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.archive-close {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.5);
+  width: 26px; height: 26px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: inherit;
+}
+.archive-close:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.archive-loading {
+  color: rgba(255,255,255,0.4);
+  font-size: 12px;
+  padding: 24px 16px;
+  text-align: center;
+}
+.archive-item {
+  display: block;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.archive-item:hover { background: rgba(255,255,255,0.05); }
+.archive-item.current { background: rgba(200,151,58,0.12); }
+.archive-num {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+.archive-headline {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+.archive-date {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+}
+.archive-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+}
+.archive-en-link {
+  display: block;
+  padding: 4px 16px 10px;
+  margin-top: -6px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.archive-en-link:hover { color: var(--gold); }
+/* 패널 열릴 때 배경 오버레이 */
+.archive-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1499;
+}
+.archive-overlay.on { display: block; }
+@media (max-width: 480px) {
+  .archive-panel { width: 100vw; }
+}
+
+/* ═══════════════════════════════════════════
+   이슈와 토론 섹션 전용 스타일
+   ═══════════════════════════════════════════ */
+.issue-label {
+  display: inline-block;
+  background: #1B3A6B;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.issue-question {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1B3A6B;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  border-left: 4px solid #1B3A6B;
+  padding-left: 12px;
+}
+.issue-intro {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.75;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: #F4F7FB;
+  border-radius: 8px;
+}
+.debate-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .debate-wrap { grid-template-columns: 1fr; }
+}
+.debate-card {
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.debate-card.pro {
+  background: #EAF5EE;
+  border: 1px solid #7DB87D;
+}
+.debate-card.con {
+  background: #FFF0F0;
+  border: 1px solid #D97C7C;
+}
+.debate-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+.debate-card.pro .debate-card-title { color: #1F7A4D; }
+.debate-card.con .debate-card-title { color: #B03030; }
+.debate-card-body {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #333;
+}
+.debate-invite {
+  background: linear-gradient(135deg, #1B3A6B 0%, #2E75B6 100%);
+  border-radius: 8px;
+  padding: 13px 16px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.debate-invite-label {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.75;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.debate-invite-text {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.debate-invite-text strong { color: #FFD966; }
+.issue-series-list {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #F9F9F9;
+  border-radius: 8px;
+  border: 1px solid #E0E0E0;
+}
+.issue-series-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.issue-series-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid #EEEEEE;
+  font-size: 12px;
+  color: #555;
+}
+.issue-series-item:last-child { border-bottom: none; }
+.issue-series-item .issue-no {
+  background: #E8EDF5;
+  color: #1B3A6B;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.issue-series-item .issue-status {
+  font-size: 10px;
+  color: #888;
+  white-space: nowrap;
+}
+.issue-char-guide {
+  font-size: 10px;
+  color: #aaa;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════
+   전문가 칼럼 대체 표시 스타일
+   ═══════════════════════════════ */
+.column-standby {
+  text-align: center;
+  padding: 28px 20px;
+  background: #F9F9F9;
+  border: 1.5px dashed #C8C8C8;
+  border-radius: 10px;
+  color: #888;
+}
+.column-standby-icon { font-size: 32px; margin-bottom: 8px; }
+.column-standby-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 6px;
+}
+.column-standby-desc { font-size: 12px; line-height: 1.7; }
+.column-standby-cta {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 18px;
+  background: #1B3A6B;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.column-editor-badge {
+  display: inline-block;
+  background: #8B4513;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+.column-editor-note {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════
+   데스크탑 신문형 레이아웃 (768px 이상에서만 적용)
+   모바일(767px 이하)은 전혀 영향 없음
+   ═══════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+
+  /* 전체 폭 확장 */
+  body {
+    max-width: 1080px;
+    background: #e8ecf1;
+  }
+
+  /* masthead 신문 스타일 */
+  .masthead {
+    text-align: center;
+    padding: 28px 24px 20px;
+    border-bottom: 3px double #1B3A6B;
+  }
+  .masthead-logo { font-size: 42px; }
+  .masthead-tagline { font-size: 13px; letter-spacing: 2.5px; color: rgba(255,255,255,0.92); font-weight: 500; }
+
+  /* nav 가로 확장 */
+  #main-nav ul {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  /* 신문 본문 그리드 래퍼 */
+  .newspaper-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "news      news"
+      "punghyang opinion"
+      "voice     voice"
+      "series    series"
+      "letter    letter"
+      "notice    announce";
+    gap: 12px;
+    padding: 12px;
+    background: #e8ecf1;
+  }
+
+  /* 섹션 카드 스타일 */
+  .newspaper-grid .section {
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    margin: 0;
+    border-top: 3px solid #1B3A6B;
+  }
+
+  /* 그리드 영역 배치 */
+  #s-letter    { grid-area: letter; }
+  #s-punghyang { grid-area: punghyang; }
+  #s-news      { grid-area: news; }
+  #s-voice     { grid-area: voice; }
+  #s-opinion   { grid-area: opinion; }
+  #s-series    { grid-area: series; }
+  #s-notice    { grid-area: notice; }
+  #s-announce  { grid-area: announce; }
+
+  /* 섹션 헤더 신문 스타일 */
+  .section-header {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 14px 8px;
+  }
+  .section-header h2 { font-size: 14px; }
+
+  /* 섹션 본문 폰트 */
+  .section-body {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  /* 섹션 모두 펼침 (collapsed 무시) */
+  .section.collapsed .section-body {
+    display: block !important;
+    max-height: none !important;
+  }
+
+  /* 섹션 헤더 클릭 비활성화 (데스크탑은 접힘 불필요) */
+  .section-header { cursor: default; }
+  .toggle-icon { display: none; }
+
+  /* ticker 중앙 */
+  .ticker { max-width: 1080px; }
+
+  /* stats-strip */
+  #stats-strip { max-width: 1080px; }
+
+  /* footer */
+  footer { max-width: 1080px; }
+  .footer-inner { max-width: 600px; }
+
+  /* 탑바 */
+  .top-bar { max-width: 1080px; }
+
+  /* article 본문 글씨 */
+  .article-body { font-size: 13px; line-height: 1.75; }
+  .article-title { font-size: 14px; }
+
+  /* 차트 폰트 */
+  .bar-label-row span { font-size: 12px; }
+  .chart-title { font-size: 12px; }
+}
+
+/* ── 찬반 투표 ── */
+.vote-wrap {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0 4px;
+}
+.vote-label {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.vote-row {
+  display: flex;
+  gap: 8px;
+}
+.vote-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.vote-btn:active { transform: scale(0.97); }
+.vote-btn.voted { opacity: 0.7; cursor: default; }
+.vote-pro { background: #EAF5EE; color: #1F7A4D; border: 1.5px solid #7DB87D; }
+.vote-con { background: #FFF0F0; color: #B03030; border: 1.5px solid #D97C7C; }
+.vote-pro.selected { background: #1F7A4D; color: #fff; }
+.vote-con.selected { background: #B03030; color: #fff; }
+.vote-count {
+  background: rgba(0,0,0,0.12);
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.vote-result {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #64748b;
+  min-height: 16px;
+}
+.vote-bar-wrap { margin-top: 6px; }
+.vote-bar-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 2px 0 4px;
+}
+.vote-bar-fill-pro { height: 100%; background: #27ae60; border-radius: 3px; transition: width 0.4s; }
+
+/* ── 공지사항 탭 버튼 ── */
+.tab-btn {
+  padding: 5px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.tab-btn:hover { background: #e2e8f0; color: #334155; }
+.tab-btn.active { background: #1B3A6B; color: #fff; border-color: #1B3A6B; font-weight: 700; }
+/* ── /공지사항 탭 버튼 ── */
+</style>
+</head>
+<body>
+
+<div class="archive-overlay" id="archive-overlay" onclick="toggleArchive()"></div>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span id="today-date"></span>
+  <div style="display:flex;gap:6px;">
+    <a href="/archives/en_20261130.html" class="archive-trigger" style="text-decoration:none;">🌐 English</a>
+    <button class="archive-trigger" onclick="toggleArchive()" title="이전 신문 보기">
+      📂 이전 신문
+    </button>
+  </div>
+</div>
+
+<!-- ── 아카이브 드롭다운 ── -->
+<div class="archive-panel" id="archive-panel">
+  <div class="archive-inner">
+    <div class="archive-hd">
+      <span class="archive-title">📰 지난 호 신문</span>
+      <button class="archive-close" onclick="toggleArchive()">✕</button>
+    </div>
+    <div class="archive-list" id="archive-list">
+      <div class="archive-loading">불러오는 중...</div>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-logo">설악<span>시민</span>뉴스</div>
+  <div class="masthead-en">SEORAK CITIZENS NEWS</div>
+  <div class="masthead-tagline">고성 <span style="color:var(--gold);">·</span> 속초 <span style="color:var(--gold);">·</span> 양양 <span style="color:var(--gold);">·</span> 인제</div>
+  <div class="masthead-date" id="header-issue"></div>
+</header>
+
+<!-- PDF 다운로드 바 -->
+<div class="pdf-download-bar">
+  <a href="archives/pdf/20261130.pdf" download>
+    <span class="pdf-icon">📄</span>이번 호 지면 PDF 다운로드
+  </a>
+</div>
+
+<!-- PUBLISH SCHEDULE -->
+
+<!-- NAV -->
+<nav id="main-nav">
+  <ul>
+    <li><a href="#" class="active" onclick="goToSection(event,'s-news')">
+      주요뉴스<span class="nav-desc">전국·설악권</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-punghyang')">
+      풍향계<span class="nav-desc">5대신문 사설</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-opinion')">
+      여론동향<span class="nav-desc">갤럽·NBS</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-voice')">
+      시민의 소리<span class="nav-desc">사설 · 시민기고</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-series')">
+      이슈와 토론<span class="nav-desc">연중기획</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-letter')">
+      편집자레터<span class="nav-desc">Editor's Letter</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-notice')">
+      공지사항<span class="nav-desc">속·고·양·인</span></a></li>
+    <li><a href="#" onclick="goToSection(event,'s-announce')">
+      신문사공지<span class="nav-desc">알림·공지</span></a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">속보</div>
+  <div class="ticker-scroll">
+    <div class="ticker-inner">
+      <span>민주당 대법원장 탄핵 추진…창원지법 판사들 "헌법질서 위태롭게 하는 시도" 우려</span>
+      <span>국정원장 강금실·외교 임웅순·통일 홍익표 후보자 지명</span>
+      <span>한은 기준금리 3.25%로 인상…내년 성장률 4.1% 전망</span>
+      <span>한국갤럽 제684호 직무 긍정 41%·NBS 제193호 43%</span>
+      <span>설악시민뉴스 제24호 — 사계절 관광, 체류를 늘려야 소비가 늡니다</span>
+      <span>민주당 대법원장 탄핵 추진…창원지법 판사들 "헌법질서 위태롭게 하는 시도" 우려</span>
+      <span>국정원장 강금실·외교 임웅순·통일 홍익표 후보자 지명</span>
+      <span>한은 기준금리 3.25%로 인상…내년 성장률 4.1% 전망</span>
+      <span>한국갤럽 제684호 직무 긍정 41%·NBS 제193호 43%</span>
+      <span>설악시민뉴스 제24호 — 사계절 관광, 체류를 늘려야 소비가 늡니다</span>
+      </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- 1. 편집자 레터 -->
+<!-- ══════════════════════════════════════ -->
+<div class="newspaper-grid">
+
+<!-- ══════════════════════════════════════ -->
+<!-- 3. 주요 뉴스 -->
+<!-- ══════════════════════════════════════ -->
+<div class="section" id="s-news">
+  <div class="section-header" onclick="toggleSection('s-news')">
+    <div class="section-title">
+      <h2>📰 주요 뉴스</h2>
+      <span class="s-badge red">전국·설악권</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">2026.11.30</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div style="background:#1B3A6B;color:#fff;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;margin:14px 0 8px;letter-spacing:.04em;">🌐 전국 뉴스</div>
+    <div id="teaser-news-national" class="news-teaser-block"></div>
+    <button class="read-more-btn" onclick="openModById('news-national')">📰 전국 뉴스 전문 보기 ▶</button>
+
+    <div style="background:#C8A84B;color:#1B3A6B;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;margin:14px 0 8px;letter-spacing:.04em;">📍 속초시 뉴스</div>
+    <div id="teaser-news-sokcho" class="news-teaser-block"></div>
+    <button class="read-more-btn" onclick="openModById('news-sokcho')">📍 속초 전문 보기 ▶</button>
+
+    <div style="background:#0D7377;color:#fff;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;margin:14px 0 8px;letter-spacing:.04em;">📍 고성군 뉴스</div>
+    <div id="teaser-news-goseong" class="news-teaser-block"></div>
+    <button class="read-more-btn" onclick="openModById('news-goseong')">📍 고성 전문 보기 ▶</button>
+
+    <div style="background:#2E75B6;color:#fff;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;margin:14px 0 8px;letter-spacing:.04em;">📍 인제군 뉴스</div>
+    <div id="teaser-news-inje" class="news-teaser-block"></div>
+    <button class="read-more-btn" onclick="openModById('news-inje')">📍 인제 전문 보기 ▶</button>
+
+    <div style="background:#2E75B6;color:#fff;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;margin:14px 0 8px;letter-spacing:.04em;">📍 양양군 뉴스</div>
+    <div id="teaser-news-yangyang" class="news-teaser-block"></div>
+    <button class="read-more-btn" onclick="openModById('news-yangyang')">📍 양양 전문 보기 ▶</button>
+
+    <p style="color:#aaa;font-size:11px;margin-top:14px;">조선일보·동아일보·중앙일보·한겨레·경향신문 수집 │ 2026.11.30</p>
+  </div>
+</div>
+
+<div class="section gold-border" id="s-punghyang">
+  <div class="section-header" onclick="toggleSection('s-punghyang')">
+    <div class="section-title">
+      <h2>🧭 풍향계</h2>
+      <span class="s-badge gold">AI分析</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">신문 사설 흐름 소개 | 2026.11.23~11.28</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="week-info">
+      <div>분석 기간: <span>2026.11.23(월)~11.28(토)</span></div>
+      <div>분석 대상: <span>정기 사설 발행 국내 주요 5개 종합일간지</span></div>
+    </div>
+
+    <div class="article">
+      <div class="article-cat gold">이번 주 언론 흐름</div>
+      <div class="article-title">대법원장 탄핵·외교안보 개각·교육부 장관 사퇴·여야 내홍, 다섯 신문이 모두 다뤄</div>
+      <div class="article-body">
+        <p>민주당의 조희대 대법원장 탄핵 추진에 일선 판사들이 공식 입장을 내고 코스피가 AI 약세장 우려로 4,700선 아래로 밀린 주, 5대 신문(조선·동아·중앙·한겨레·경향)은 대법원장 탄핵과 판사회의, 국정원장·외교·통일 장관 교체, 수능 혼란에 따른 교육부 장관 사퇴와 시험제도 개편, 여야의 집안싸움을 모두 사설로 다뤘다. 증시 급락과 증안펀드, 내년 예산안과 미래대응기금은 네 매체가, 기준금리 인상과 가계대출 금리, 조작기소 특검과 공소취소 논란, 교원 대상 무고성 아동학대 신고 대책, 북한 전술핵 공개와 북·미 거래 우려는 세 매체가 다뤘다. 조선·중앙·동아·경향은 탄핵을 멈추거나 냉정해지라고 했지만, 한겨레·경향은 사법부의 자성도 함께 요구해 강조점이 갈렸다.</p>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">🌡 이번 주 언론 의제 순위 (5대 신문 사설 집중도)</div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>조희대 대법원장 탄핵 추진·판사회의 반발</span><span class="bar-pct">100%</span></div>
+        <div class="bar-track"><div class="bar-fill navy" style="width:100%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>국정원장·외교·통일 장관 교체(외교안보 개각)</span><span class="bar-pct">100%</span></div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:100%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>교육부 장관 사퇴·시험·입시제도 개편</span><span class="bar-pct">100%</span></div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:100%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>여야 내홍(국힘 징계 개입 의혹·민주 계파 갈등)</span><span class="bar-pct">100%</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>증시 급락·증안펀드·AI 약세장</span><span class="bar-pct">80%</span></div>
+        <div class="bar-track"><div class="bar-fill navy" style="width:80%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>내년 예산안·미래대응기금</span><span class="bar-pct">80%</span></div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:80%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>기준금리 인상·가계대출 금리 5%</span><span class="bar-pct">60%</span></div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:60%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>조작기소 특검·공소취소 논란</span><span class="bar-pct">60%</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:60%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>교원 대상 무고성 아동학대 신고 대책</span><span class="bar-pct">60%</span></div>
+        <div class="bar-track"><div class="bar-fill navy" style="width:60%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>북한 전술핵 공개·북미 거래 우려</span><span class="bar-pct">60%</span></div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:60%"></div></div>
+      </div>
+      <div class="chart-source">※ 5개 종합일간지(조선·동아·중앙·한겨레·경향) 사설 의제별 집중도(해당 의제를 논지의 중심으로 다룬 사설이 있는 매체 수 기준, 총 86편 검토) | 분석 기간: 2026.11.23~11.28 | 원전 공론화 파행(조선·동아)·언론4법(동아·경향)·정년연장(중앙·동아)·미 301조 관세(한겨레·동아)는 2개 매체, 러시아 군용기 KADIZ 진입(중앙)·중국 전기차 공세(동아)·학교 비정규직 파업(한겨레)·30대 미혼과 교통약자(경향) 등은 1개 매체가 다룸</div>
+    </div>
+
+    <!-- ── 주간 사자성어 ── -->
+    <div style="margin:18px 0 10px;padding:12px 16px;background:linear-gradient(135deg,#fefae8 0%,#fdf3c0 100%);border:1px solid #e8c84a;border-left:4px solid #c8a000;border-radius:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div style="font-size:11px;font-weight:700;color:#9a7800;letter-spacing:.08em;white-space:nowrap;">🀄 이번 주 사자성어</div>
+      <span style="font-size:22px;font-weight:900;color:#1B3A6B;font-family:'Noto Serif KR',serif;letter-spacing:.05em;">反求諸己</span>
+      <span style="font-size:13px;font-weight:600;color:#555;font-family:'Noto Serif KR',serif;">반구저기</span>
+      <span style="font-size:12px;color:#6b5a00;">일이 뜻대로 되지 않으면 남을 탓하지 말고 자신에게서 까닭을 찾는다</span>
+      <span style="font-size:11px;color:#9a7800;white-space:nowrap;">출전: 『맹자(孟子)』 「공손추 상(公孫丑 上)」</span>
+    </div>
+    <!-- ── /주간 사자성어 ── -->
+
+    <!-- ── 이 주의 시사용어 (풍향계 연계) ── -->
+    <div style="margin:0 0 10px;padding:12px 16px;background:#f0f6ff;border:1px solid #b8d4f0;border-left:4px solid #2E75B6;border-radius:8px;">
+      <div style="font-size:11px;font-weight:700;color:#1B3A6B;letter-spacing:.08em;margin-bottom:8px;">📖 이 주의 시사용어 — 이번 주 사설에 나온 말</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div>
+          <span style="font-size:13px;font-weight:800;color:#1B3A6B;">권한행사 정지</span>
+          <span style="font-size:11px;color:#2E75B6;font-weight:600;">(법률)</span>
+          <span style="font-size:12px;color:#444;"> — 국회가 탄핵소추안을 의결하면 소추된 사람은 헌법재판소가 결정을 내릴 때까지 권한을 행사할 수 없습니다(헌법 제65조 제3항). 파면 여부와 상관없이 소추만으로 직무가 멈추기 때문에, 이번 주 대법원장 탄핵을 두고 '직무정지가 목적 아니냐'는 사설이 잇따랐습니다.</span>
+        </div>
+        <div>
+          <span style="font-size:13px;font-weight:800;color:#1B3A6B;">증권시장안정펀드</span>
+          <span style="font-size:11px;color:#2E75B6;font-weight:600;">(경제)</span>
+          <span style="font-size:12px;color:#444;"> — 주가가 급락해 시장이 크게 흔들릴 때 금융회사와 증권 유관기관이 돈을 모아 주식을 사들이는 공동 펀드로, 줄여서 증안펀드라고 합니다. 정부는 22일 2008년 이후 18년 만에 가동 준비에 들어갔습니다. 2020년 코로나19 때는 10조 7,600억 원을 약정했지만 실제로 주식을 사들이지는 않았습니다.</span>
+        </div>
+        <div>
+          <span style="font-size:13px;font-weight:800;color:#1B3A6B;">소소위</span>
+          <span style="font-size:11px;color:#2E75B6;font-weight:600;">(국회)</span>
+          <span style="font-size:12px;color:#444;"> — 국회 예산결산특별위원회의 예산안조정소위원회에서도 합의되지 않은 쟁점 예산을 위원장과 여야 간사, 정부 관계자 등 몇 사람만 모여 최종 조율하는 비공식 협의체입니다. 법적 근거가 없고 비공개로 열려 속기록도 남기지 않아, 예산안 법정 처리 시한(12월 2일)을 앞두고 '밀실 심사'라는 비판을 받았습니다.</span>
+        </div>
+      </div>
+      <div style="font-size:10px;color:#6b8caf;margin-top:8px;">※ 이번 주 풍향계 분석 사설에서 다룬 용어 중 이해를 돕기 위해 선정. 특정 진영을 겨냥하지 않습니다.</div>
+    </div>
+    <!-- ── /이 주의 시사용어 ── -->
+
+    <div class="article-meta">
+      <span>풍향계 v4.2 | 2026.11.23~11.28</span><span>2026.11.30 발행</span>
+    </div>
+    <button class="read-more-btn" onclick="openModById('punghyang')">전문 보기 ▶</button>
+  </div>
+</div>
+
+<div class="section green-border" id="s-opinion">
+  <div class="section-header" onclick="toggleSection('s-opinion')">
+    <div class="section-title">
+      <h2>📊 여론동향</h2>
+      <span class="s-badge green">갤럽684·NBS193</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">갤럽 긍정 41%·NBS 긍정 43%</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="chart-wrap">
+      <div class="chart-title">🇰🇷 대통령 직무 수행 평가 — 한국갤럽 제684호 · NBS 제193호</div>
+      <div class="donut-row">
+        <div class="donut-item">
+          <div class="donut-val green">41%</div>
+          <div class="donut-label">갤럽 · 잘하고 있다</div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-val red">50%</div>
+          <div class="donut-label">갤럽 · 잘못하고 있다</div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-val green">43%</div>
+          <div class="donut-label">NBS · 긍정</div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-val red">45%</div>
+          <div class="donut-label">NBS · 부정</div>
+        </div>
+      </div>
+      <div class="chart-source">* 한국갤럽 데일리 오피니언 제684호 | 조사: 2026.11.24~26 | 전국 만 18세 이상 1,000명 | 표본오차 ±3.1%p(95% 신뢰수준) | 응답률 10.9% | 의견 유보 9% | 직전 조사(11월 3주) 긍정 40%·부정 49%<br>* 전국지표조사(NBS) 제193호 | 조사: 2026.11.23~25 | 1,000명 | ±3.1%p | 응답률 20.3% | 모름·무응답 12% | 직전 조사(11월 2주) 긍정 44%·부정 47%</div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">📉 대통령 직무 긍정률 추이 — 갤럽, 11/4주 41%</div>
+      <svg viewBox="0 0 320 170" role="img" aria-label="대통령 직무 긍정률 갤럽 추이, 10월 2주 37%, 10월 3주 39%, 10월 4주 40%, 10월 5주 39%, 11월 1주 41%, 11월 2주 39%, 11월 3주 40%, 11월 4주 41%" style="width:100%;height:auto;display:block;"><line x1="34" y1="140.0" x2="306" y2="140.0" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="143.0" font-size="9" fill="#94a3b8" text-anchor="end">30</text><line x1="34" y1="111.5" x2="306" y2="111.5" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="114.5" font-size="9" fill="#94a3b8" text-anchor="end">35</text><line x1="34" y1="83.0" x2="306" y2="83.0" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="86.0" font-size="9" fill="#94a3b8" text-anchor="end">40</text><line x1="34" y1="54.5" x2="306" y2="54.5" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="57.5" font-size="9" fill="#94a3b8" text-anchor="end">45</text><line x1="34" y1="26.0" x2="306" y2="26.0" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="29.0" font-size="9" fill="#94a3b8" text-anchor="end">50</text><polyline points="34.0,100.1 72.9,88.7 111.7,83.0 150.6,88.7 189.4,77.3 228.3,88.7 267.1,83.0 306.0,77.3" fill="none" stroke="#1B3A6B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34.0" cy="100.1" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="41.0" y="91.1" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">37%</text><text x="37.0" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/2주</text><circle cx="72.9" cy="88.7" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="72.9" y="79.7" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">39%</text><text x="72.9" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/3주</text><circle cx="111.7" cy="83.0" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="111.7" y="74.0" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">40%</text><text x="111.7" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/4주</text><circle cx="150.6" cy="88.7" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="150.6" y="79.7" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">39%</text><text x="150.6" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/5주</text><circle cx="189.4" cy="77.3" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="189.4" y="68.3" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">41%</text><text x="189.4" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/1주</text><circle cx="228.3" cy="88.7" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="228.3" y="79.7" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">39%</text><text x="228.3" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/2주</text><circle cx="267.1" cy="83.0" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="267.1" y="74.0" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">40%</text><text x="267.1" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/3주</text><circle cx="306.0" cy="77.3" r="5" fill="#B03030" stroke="#fff" stroke-width="1.5"/><text x="300.0" y="68.3" font-size="10.5" font-weight="700" fill="#B03030" text-anchor="middle">41%</text><text x="303.0" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/4주</text></svg>
+      <div class="chart-source">* 한국갤럽 데일리 오피니언 제684호 | 최근 8주(10월 2주~11월 4주) 연속 조사</div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">🧭 이번 주 현안 여론 — 대법원장 탄핵·한덕수 판결·증시·청소년 SNS</div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>조희대 대법원장 탄핵 '반대' (NBS)</span><span class="bar-pct">44%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:44%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>조희대 대법원장 탄핵 '반대' (갤럽)</span><span class="bar-pct">42%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:42%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>대법원 한덕수 판결 '잘못된 판결' (갤럽)</span><span class="bar-pct">46%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:46%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>올해 주식·ETF 거래자 중 '손해 봤다' (갤럽)</span><span class="bar-pct">69%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:69%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>만 14세 미만 SNS 가입 제한 '찬성' (NBS)</span><span class="bar-pct">57%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:57%"></div></div>
+      </div>
+      <div class="chart-source">* 대법원장 탄핵 찬성: 갤럽 35%(유보 23%)·NBS 34%(모름 22%) | 한덕수 판결 '잘된 판결' 31%·유보 23% | 주식·ETF 거래·보유 경험 49% | SNS 가입 제한 반대 35%·모름 8%</div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">🗳 정당 지지도 — 더불어민주당 37%, 국민의힘 30% (갤럽)</div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>더불어민주당 (11월 3주 36% · NBS 35%)</span><span class="bar-pct">37%</span></div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:74%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>국민의힘 (11월 3주 28% · NBS 23%)</span><span class="bar-pct">30%</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:60%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label-row"><span>무당층 (11월 3주 28% · NBS 태도 유보 36%)</span><span class="bar-pct">26%</span></div>
+        <div class="bar-track"><div class="bar-fill navy" style="width:52%"></div></div>
+      </div>
+      <div class="chart-source">* 갤럽 제684호(조국혁신당 4%·개혁신당 2%·진보당 1%) | 두 정당 격차는 직전 조사 8%p에서 7%p | 95% 신뢰구간 더불어민주당 34~40%, 국민의힘 27~32% | NBS 제193호는 조국혁신당 3%·개혁신당 2%·진보당 1%</div>
+    </div>
+
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:10px 12px;font-size:12px;color:#334155;margin-top:4px;line-height:1.7;">
+      <strong>📌 풍향계 연계 지표(5-1단계)</strong><br>이번 주 다섯 신문이 모두 다룬 대법원장 탄핵과 관련해, 갤럽은 찬성 35%·반대 42%, NBS는 찬성 34%·반대 44%로 두 조사 모두 반대가 7~10%p 많았다. NBS는 당론 채택 전(10월 5주 34%·45%)과 의미 있는 변화가 없다고 밝혔다.
+    </div>
+
+    <div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:8px 12px;font-size:11px;color:#92400e;margin-top:8px;">
+      ⚠️ <strong>통계 주의:</strong> 표본오차 ±3.1%p(95% 신뢰수준) | 단일 조사 결과로 단정 금지 | 주간 강원 표본(갤럽 30명, NBS 강원·제주 43명)이 작아 지역 수치는 인용하지 않음 | 두 조사는 방식이 달라(갤럽 2점 척도·재질문, NBS 4점 척도) 수치를 직접 비교하지 않음
+    </div>
+
+    <div class="article-meta">
+      <span>한국갤럽 제684호(11.24~26) · NBS 제193호(11.23~25)</span><span>2026.11.30 발행</span>
+    </div>
+    <button class="read-more-btn" onclick="openModById('opinion')">분석 전문 보기 ▶</button>
+  </div>
+</div>
+<div class="section" id="s-voice">
+  <div class="section-header" onclick="toggleSection('s-voice')">
+    <div class="section-title">
+      <h2>🗣 시민의 소리</h2>
+      <span class="s-badge gold">사설</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">사설 | 2026.11.30</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <p class="section-lede"><span class="art-cat">🗣 시민의 소리</span>
+      사계절 관광, 체류를 늘려야 소비가 늡니다
+    </p>
+    <p>관광객이 설악권에 하루 더 머물도록 속초·고성·양양·인제가 사계절 콘텐츠를 함께 설계하고 통합 관광 패스로 묶자고 제안합니다.</p>
+    <div style="background:#fef9e7;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;margin-top:10px;font-size:12px;color:#78350f;">
+      📮 시민 기고 환영합니다 → jcjwk54@gmail.com
+    </div>
+    <button class="read-more-btn" onclick="openModById('voice')">🗣 사설 전문 보기 ▶</button>
+  </div>
+</div>
+
+<div class="section" id="s-series">
+  <div class="section-header" onclick="toggleSection('s-series')">
+    <div class="section-title">
+      <h2>💬 이슈&amp;토론</h2>
+      <span class="s-badge red">사회·윤리</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">기본소득 전면 도입, 한국 사회가 준비됐나</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <p class="section-lede"><span class="art-cat">이슈&amp;토론 No.24 | 2026.11.30</span>
+      기본소득 전면 도입, 한국 사회가 준비됐나
+    </p>
+    <p>인공지능과 자동화로 일자리 구조가 바뀌면서, 모든 사람에게 정기적으로 일정 금액을 주는 기본소득이 다시 거론되고 있습니다. 전 국민에게 매달 50만 원을 주면 한 해 300조 원이 넘게 든다는 추산도 있습니다. 전면 도입을 서둘러야 할까요, 아직 이를까요?</p>
+    <div class="debate-cards" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;">
+      <div style="flex:1;min-width:140px;background:#EAF5EE;border:1px solid #7DB87D;border-radius:6px;padding:10px;font-size:12px;">
+        <div style="font-weight:700;color:#1F7A4D;margin-bottom:5px;">👍 도입해야 한다</div>
+        <div>일자리 변화의 시대에 일 여부와 관계없이 기본 생활을 보장하고, 복잡한 자격 심사와 복지 사각지대를 줄일 수 있다는 입장입니다.</div>
+      </div>
+      <div style="flex:1;min-width:140px;background:#FFF0F0;border:1px solid #D97C7C;border-radius:6px;padding:10px;font-size:12px;">
+        <div style="font-weight:700;color:#B03030;margin-bottom:5px;">👎 아직 시기상조다</div>
+        <div>막대한 재원과 노동 의욕 저하, 취약계층 지원 축소 우려가 크고, 사회적 합의 없는 전면 도입은 조세 저항을 부를 수 있다는 입장입니다.</div>
+      </div>
+    </div>
+    <div class="vote-wrap">
+      <div class="vote-label">📊 기본소득을 전 국민에게 전면 도입해야 한다고 보십니까?</div>
+      <div class="vote-row">
+        <button id="vbtn-no24-pro" class="vote-btn vote-pro" onclick="castVote('no24','pro',this)">👍 도입해야 한다 <span id="vcnt-no24-pro" class="vote-count">0</span></button>
+        <button id="vbtn-no24-con" class="vote-btn vote-con" onclick="castVote('no24','con',this)">👎 아직 시기상조다 <span id="vcnt-no24-con" class="vote-count">0</span></button>
+      </div>
+      <div id="vresult-no24" class="vote-result">아직 투표 결과가 없습니다 — 첫 투표를 남겨보세요!</div>
+    </div>
+    <button class="read-more-btn" onclick="openModById('issue24')">💬 이슈&amp;토론 전문 + 논거 ▶</button>
+  </div>
+</div>
+<div class="section" id="s-letter">
+  <div class="section-header" onclick="toggleSection('s-letter')">
+    <div class="section-title">
+      <h2>✒ 편집자 레터</h2>
+      <span class="s-badge">제24호</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">제24호 | 2026.11.30</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="editor-letter">
+      <div class="editor-letter-label">EDITOR'S LETTER | 2026.11.30 제24호</div>
+      <div class="editor-letter-body">
+        <p style="font-weight:700;color:var(--gold);">남을 탓하기 전에 — 제24호</p>
+        <p>다섯 신문이 대법원장 탄핵을 두고 정치권과 사법부 모두에 스스로를 돌아보라고 한 주, 두 여론조사에서는 탄핵 반대가 더 많았지만 판결이 잘못됐다는 응답도 많았습니다. 이번 호 사설은 머무는 관광을 제안합니다.</p>
+      </div>
+      <div class="editor-letter-sig">— 편집장 김준철 | 제24호 | 2026.11.30</div>
+    </div>
+    <button class="read-more-btn" onclick="openModById('letter')" style="margin-top:12px;">✒ 편집자 레터 전문 보기 ▶</button>
+  </div>
+</div>
+
+<div class="section" id="s-notice">
+  <div class="section-header" onclick="toggleSection('s-notice')">
+    <div class="section-title">
+      <h2>📋 설악권 공지사항</h2>
+      <span class="s-badge">속초·고성·양양·인제</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">2026.11.30 기준</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="tab-container">
+      <div class="tab-btns">
+        <button class="tab-btn active" onclick="switchTab(event,'nt-sokcho')">속초시</button>
+        <button class="tab-btn" onclick="switchTab(event,'nt-goseong')">고성군</button>
+        <button class="tab-btn" onclick="switchTab(event,'nt-yangyang')">양양군</button>
+        <button class="tab-btn" onclick="switchTab(event,'nt-inje')">인제군</button>
+      </div>
+
+      <div class="tab-panel active" id="nt-sokcho">
+        <div class="notice-item">
+          <div class="notice-tag">💳 지원금</div>
+          <div class="notice-title">민생회복지원금 사용 기한 — 11월 30일(월) 오늘까지</div>
+          <div class="notice-body">시민 1인당 20만 원씩 지급된 속초시 민생회복지원금은 11월 30일까지 써야 하며, 기한이 지나면 남은 돈은 자동으로 사라집니다. 현금으로 돌려받거나 옮길 수 없습니다. 연 매출 30억 원 이하 속초사랑상품권 가맹점에서 쓸 수 있으니 CHAK 앱이나 선불카드 잔액을 확인해 주십시오. 문의: 속초시청 033-639-2114(대표)</div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-tag">🏛 시의회</div>
+          <div class="notice-title">내년 예산안 심사 — 12월 본회의 의결, 방청 안내</div>
+          <div class="notice-body">속초시의회가 내년 예산안을 부서별 제안설명과 예산결산특별위원회 심사를 거쳐 12월 본회의에서 의결합니다. 상임위·예결위 일정, 방청 신청, 인터넷 생중계 여부는 시의회 누리집에서 확인할 수 있습니다. 문의: 속초시의회 사무국(속초시청 대표 033-639-2114 연결)</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="nt-goseong">
+        <div class="notice-item">
+          <div class="notice-tag">🩺 보건</div>
+          <div class="notice-title">유방초음파 대상자 모집 — 12월 4일까지(선착순 20명)</div>
+          <div class="notice-body">유방암 검진 결과 이상 소견이 나온 군민 20명을 선착순으로 모집합니다. 검진은 12월 12일(토) 고성군보건소에서 합니다. 모집 기간은 11월 20일~12월 4일입니다. 문의: 고성군보건소 033-680-4028</div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-tag">🎓 청소년</div>
+          <div class="notice-title">토성청소년문화의집 원데이 진로특강 — 12월 3일까지 신청</div>
+          <div class="notice-body">초등 4학년~고등 3학년 누구나 신청할 수 있습니다. 12월 5일(토) 14~18시 수상레저 이론·실습, 12월 6일(일) 13~16시 미디어 이론·실습으로 진행됩니다. 신청 기간은 11월 25일~12월 3일입니다. 문의: 토성청소년문화의집(고성군청 누리집 안내 참조)</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="nt-yangyang">
+        <div class="notice-item">
+          <div class="notice-tag">♿ 일자리</div>
+          <div class="notice-title">2027년 장애인 일자리 20명 모집 — 12월 4일(금) 마감</div>
+          <div class="notice-body">지난 호에 이어 다시 안내합니다. 전일제 12명·시간제 8명을 뽑아 내년 1년간 군청·읍면사무소·복지시설 등에서 일합니다. 신청은 11월 23일~12월 4일이며, 경력·소득·사회활동 능력·참여 의지를 심사해 12월 중 개별 통지합니다. 문의: 양양군청 033-670-2114(대표)</div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-tag">🏛 군의회</div>
+          <div class="notice-title">2027년도 예산안 심의 — 12월 16일 본회의 의결 예정</div>
+          <div class="notice-body">양양군의회 제303회 정례회(11월 20일~12월 16일)에서 내년 예산안 4,287억 원을 심의합니다. 상임위·예산결산특별위원회 일정과 방청 방법은 군의회 누리집이나 의회사무과에 확인해 주십시오. 문의: 양양군청 033-670-2114(대표)</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="nt-inje">
+        <div class="notice-item">
+          <div class="notice-tag">🎨 전시</div>
+          <div class="notice-title">'2026 내설악예술인전' — 인제내설악미술관(11월 27일 개전)</div>
+          <div class="notice-body">지역 예술인들의 작품을 모은 특별전시가 27일 인제내설악미술관(북면 예술인촌길 66-12)에서 문을 열었습니다. 관람은 무료이며 매주 월요일은 쉽니다(09:30~18:00, 입장 마감 17:30). 전시 종료일은 미술관에 확인해 주십시오. 문의: 인제내설악미술관 033-463-4081</div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-tag">🏢 주거</div>
+          <div class="notice-title">공동주택 보안등 전기요금 지원 — 12월 11일 마감</div>
+          <div class="notice-body">단지 안 보안등 전기요금을 직접 내는 관내 공동주택이 대상입니다. 관리주체·관리소장·입주자대표회장이 지난해 12월~올해 11월 전기요금 영수증 사본, 보조금 교부신청서, 관리비 통장 사본을 갖춰 군청 도시개발과 주택팀에 방문 신청합니다. 예산(1,200만 원)이 떨어지면 일찍 마감될 수 있습니다. 문의: 인제군청 도시개발과 주택팀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="section" id="s-announce">
+  <div class="section-header" onclick="toggleSection('s-announce')">
+    <div class="section-title">
+      <h2>📢 신문사 공지</h2>
+      <span class="s-badge navy">설악시민뉴스</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="section-desc">제24호 | 구독·기고 안내</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:#1B3A6B;margin-bottom:8px;">📮 시민 기고 모집 — 상시</div>
+      <ul style="font-size:12px;line-height:1.8;color:#475569;padding-left:16px;margin:0;">
+        <li><strong>시민의 소리:</strong> 지역 이슈 시민 칼럼 (600~1,000자)</li>
+        <li><strong>이슈&amp;토론 제안:</strong> 설악권 현안 토론 주제 제안</li>
+        <li><strong>제보·독자 투고:</strong> 지역 사실 제보 환영</li>
+      </ul>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
+        📞 전화: <strong>0502-1949-1230</strong>&nbsp;&nbsp;📧 투고: <strong>jcjwk54@gmail.com</strong>
+      </div>
+    </div>
+
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">🗳 제24호 이슈&amp;토론 투표 참여해 주세요</div>
+      <div style="font-size:12px;color:#475569;line-height:1.6;">No.24 '기본소득 전면 도입, 한국 사회가 준비됐나' 찬반 투표가 진행 중입니다.</div>
+    </div>
+
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">📲 앱처럼 설치하세요 — 무료·광고없음</div>
+      <div style="font-size:12px;color:#475569;line-height:1.6;margin-bottom:10px;">홈 화면에 추가하면 앱처럼 바로 실행됩니다. 앱스토어 불필요, 개인정보 수집 없음.</div>
+      <button onclick="document.getElementById('pwa-modal').classList.add('on')" style="background:#166534;color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;">📲 설치 방법 보기</button>
+    </div>
+
+    <div style="background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:#9a3412;margin-bottom:8px;">📊 이번 호 여론동향 — 한국갤럽 제684호 · NBS 제193호</div>
+      <div style="font-size:12px;line-height:1.7;color:#475569;">이번 호 여론동향은 <strong>한국갤럽 제684호(11.24~26)</strong>와 <strong>전국지표조사(NBS) 제193호(11.23~25)</strong>를 반영했습니다. 두 조사가 함께 물은 대법원장 탄핵 문항을 풍향계와 연결해 실었습니다.</div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #fdba74;font-size:12px;line-height:1.7;color:#475569;">
+        📰 <strong>호외 다시 읽기</strong> — 2026 설악권 선거, 네 가지 진단
+        <div style="margin-top:8px;">
+          <a href="archives/20260928.html" style="display:inline-block;background:#9a3412;color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;text-decoration:none;">📖 호외 전문 읽기 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:#1B3A6B;margin-bottom:8px;">📅 다음 호 — 제25호 (2026.12.07 월)</div>
+      <ul style="font-size:12px;line-height:1.8;color:#475569;padding-left:16px;margin:0;">
+        <li>사설: 지역화폐, 소비의 선순환을 만들 수 있습니다</li>
+        <li>이슈&amp;토론: No.25 AI 도입으로 사라지는 일자리, 국가가 보상해야 하나</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<!-- PWA 설치 안내 모달 -->
+<div class="modal-bg" id="pwa-modal" onclick="if(event.target===this)document.getElementById('pwa-modal').classList.remove('on')">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <span>📲 앱 설치 방법</span>
+      <button class="modal-close" onclick="document.getElementById('pwa-modal').classList.remove('on')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="pwa-tab-and" style="display:block;">
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button onclick="document.getElementById('pwa-tab-and').style.display='block';document.getElementById('pwa-tab-ios').style.display='none';this.style.background='#1B3A6B';this.style.color='#fff';document.getElementById('pwa-btn-ios').style.background='#f1f5f9';document.getElementById('pwa-btn-ios').style.color='#1B3A6B';" id="pwa-btn-and" style="flex:1;padding:8px;border-radius:6px;border:1px solid #1B3A6B;background:#1B3A6B;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">🤖 안드로이드</button>
+          <button onclick="document.getElementById('pwa-tab-ios').style.display='block';document.getElementById('pwa-tab-and').style.display='none';this.style.background='#1B3A6B';this.style.color='#fff';document.getElementById('pwa-btn-and').style.background='#f1f5f9';document.getElementById('pwa-btn-and').style.color='#1B3A6B';" id="pwa-btn-ios" style="flex:1;padding:8px;border-radius:6px;border:1px solid #1B3A6B;background:#f1f5f9;color:#1B3A6B;font-weight:700;font-size:13px;cursor:pointer;">🍎 아이폰</button>
+        </div>
+        <ol style="font-size:14px;line-height:2;color:#1a1a1a;padding-left:20px;margin:0;">
+          <li>크롬 브라우저로 <strong>seorakcitizennews.kr</strong> 접속</li>
+          <li>오른쪽 위 <strong>⋮ (점 세 개)</strong> 메뉴 터치</li>
+          <li><strong>"홈 화면에 추가"</strong> 선택</li>
+          <li><strong>"추가"</strong> 확인 → 설치 완료</li>
+        </ol>
+      </div>
+      <div id="pwa-tab-ios" style="display:none;">
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button onclick="document.getElementById('pwa-tab-and').style.display='block';document.getElementById('pwa-tab-ios').style.display='none';this.style.background='#f1f5f9';this.style.color='#1B3A6B';document.getElementById('pwa-btn-ios').style.background='#1B3A6B';document.getElementById('pwa-btn-ios').style.color='#fff';" id="pwa-btn-and2" style="flex:1;padding:8px;border-radius:6px;border:1px solid #1B3A6B;background:#f1f5f9;color:#1B3A6B;font-weight:700;font-size:13px;cursor:pointer;">🤖 안드로이드</button>
+          <button id="pwa-btn-ios2" style="flex:1;padding:8px;border-radius:6px;border:1px solid #1B3A6B;background:#1B3A6B;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">🍎 아이폰</button>
+        </div>
+        <ol style="font-size:14px;line-height:2;color:#1a1a1a;padding-left:20px;margin:0;">
+          <li>사파리 브라우저로 <strong>seorakcitizennews.kr</strong> 접속</li>
+          <li>하단 가운데 <strong>□↑ 공유 버튼</strong> 터치</li>
+          <li><strong>"홈 화면에 추가"</strong> 선택</li>
+          <li>오른쪽 위 <strong>"추가"</strong> 터치 → 설치 완료</li>
+        </ol>
+      </div>
+      <div style="margin-top:16px;padding:10px 14px;background:#f8fafc;border-radius:6px;font-size:12px;color:#64748b;line-height:1.6;">
+        ✅ 앱스토어 불필요 &nbsp;|&nbsp; ✅ 광고 없음 &nbsp;|&nbsp; ✅ 개인정보 수집 없음
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="art-modal" onclick="if(event.target===this)closeMod()">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div class="modal-cat" id="mod-cat"></div>
+      <div class="modal-title" id="mod-title"></div>
+      <div class="modal-meta">
+        <span id="mod-meta"></span>
+        <span id="mod-badge"></span>
+      </div>
+      <button class="modal-close" onclick="closeMod()">✕</button>
+    </div>
+    <div class="modal-body" id="mod-body"></div>
+  </div>
+</div>
+
+<div id="stats-strip">
+  <div class="quote-strip-inner">
+    <span class="quote-strip-label">이 주의 문장</span>
+    <span class="quote-strip-divider"></span>
+    <span class="quote-strip-text" id="weekly-quote">"인은 사람이 편안히 거하는 집이요, 의는 사람이 걸어야 할 올바른 길이다." (仁, 人之安宅也; 義, 人之正路也)</span>
+    <span class="quote-strip-source" id="weekly-quote-source">— 『맹자』 「이루 상(離婁 上)」 10장 · 사람이 편히 머물 곳과 바른 길을 먼저 갖춰야 한다는 뜻</span>
+  </div>
+</div>
+
+<div id="scripture-strip" style="max-width:720px;margin:0 auto;background:#f4f5f7;border-top:2px solid #b9c2cf;padding:14px 16px;">
+  <div class="scripture-strip-inner" style="max-width:1080px;margin:0 auto;">
+    <div style="font-size:11px;font-weight:700;color:#556072;letter-spacing:.06em;margin-bottom:8px;">📖 사자성어와 함께 읽는 말씀</div>
+    <div class="scripture-kr" id="weekly-scripture-kr" style="font-size:13px;color:#333;line-height:1.7;margin-bottom:4px;">"어찌하여 형제의 눈 속에 있는 티는 보고 네 눈 속에 있는 들보는 깨닫지 못하느냐" — 『마태복음』 7:3</div>
+    <div class="scripture-en" id="weekly-scripture-en" style="font-size:12px;color:#666;line-height:1.6;margin-bottom:8px;">"Why do you look at the speck of sawdust in your brother's eye and pay no attention to the plank in your own eye?" (NIV) — Matthew 7:3</div>
+    <div class="scripture-note" id="weekly-scripture-note" style="font-size:12px;color:#475569;line-height:1.7;margin-bottom:6px;">反求諸己(반구저기)가 일이 뜻대로 되지 않을 때 남을 탓하지 말고 자신을 돌아보라는 가르침이라면, 마태복음은 형제의 눈 속 티보다 내 눈 속 들보를 먼저 보라고 말한다 — 서로를 향한 손가락을 거두고 각자의 몫부터 돌아보자는 이번 주 신문들의 주문과 통한다.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+
+    <!-- 로고 + 슬로건 -->
+    <div class="footer-logo">설악<span>시민</span>뉴스</div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:14px;">
+      자유 민주주의 · 시장자본주의 · 정의와 사랑을 원칙으로 사실 기반 보도
+    </div>
+
+    <!-- 등록 정보 (우측 정렬) -->
+    <div class="footer-rule">
+      등록번호: 강원 아00423 | 등록일: 2026.05.14<br>
+      발행인·편집인: 김준철 | 발행소: 강원특별자치도 속초시 청봉로3길 70<br>
+      전화: <a href="tel:050219491230" style="color:var(--gold);">0502-1949-1230</a><br>
+      기사제보: <a href="mailto:jcjwk54@gmail.com" style="color:var(--gold);">jcjwk54@gmail.com</a><br>
+      © 2026 설악시민뉴스. All rights reserved.
+    </div>
+
+  </div>
+
+  <!-- 속초관광가이드 배너 -->
+  <div style="margin-top:14px;padding:9px 16px;background:linear-gradient(90deg,#0a7a5a 0%,#0fa87a 100%);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.6);margin-bottom:3px;">설악시민뉴스가 제작·배포하는</div>
+      <div style="font-size:12px;font-weight:700;color:#fff;">
+        🏔 속초 관광 가이드
+        <span style="font-size:10px;font-weight:400;opacity:0.7;margin-left:3px;">(https://www.visitsokcho.kr)</span>
+      </div>
+    </div>
+    <a href="https://www.visitsokcho.kr" target="_blank" rel="noopener"
+       style="flex-shrink:0;background:#fff;color:#0a7a5a;font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;text-decoration:none;white-space:nowrap;">
+      바로가기 →
+    </a>
+  </div>
+</footer>
+
+
+
+<script>
+// Date
+const now = new Date();
+const kdate = now.toLocaleDateString('ko-KR', { year:'numeric', month:'long', day:'numeric', weekday:'short' });
+document.getElementById('today-date').textContent = kdate;
+const issueNo = 24; // ← 매주 발행 시 숫자만 변경 (창간호=1, 제2호=2, ...)
+const issueLabel = issueNo === 1 ? '창간호' : `제${issueNo}호`;
+document.getElementById('header-issue').textContent = `제24호 · 주간 | 2026년 11월 30일 (월) | 강원 아00423`;
+
+// News Tab Switch
+function switchNewsTab(active) {
+  const tabs = ['national','sokcho','goseong','yangyang','inje'];
+  const colorMap = {
+    national: 'var(--navy)',
+    sokcho:   'var(--blue-chart)',
+    goseong:  'var(--green)',
+    yangyang: 'var(--gold)',
+    inje:     '#7b4fa6'
+  };
+  tabs.forEach(t => {
+    const btn  = document.getElementById('ntab-' + t);
+    const pane = document.getElementById('npane-' + t);
+    if (t === active) {
+      btn.classList.add('active');
+      btn.classList.remove('tab-sokcho','tab-goseong','tab-yangyang','tab-inje');
+      if (t !== 'national') btn.classList.add('tab-' + t);
+      pane.style.display = 'block';
+    } else {
+      btn.classList.remove('active','tab-sokcho','tab-goseong','tab-yangyang','tab-inje');
+      pane.style.display = 'none';
+    }
+  });
+}
+
+// Notice Tab Switch
+function switchNoticeTab(active) {
+  const tabs = ['sokcho','goseong','yangyang','inje'];
+  tabs.forEach(t => {
+    const btn  = document.getElementById('ntab-notice-' + t);
+    const pane = document.getElementById('npane-notice-' + t);
+    if (t === active) {
+      btn.classList.add('active');
+      btn.classList.remove('tab-sokcho','tab-goseong','tab-yangyang','tab-inje');
+      btn.classList.add('tab-' + t);
+      pane.style.display = 'block';
+    } else {
+      btn.classList.remove('active','tab-sokcho','tab-goseong','tab-yangyang','tab-inje');
+      pane.style.display = 'none';
+    }
+  });
+}
+
+// Section toggle
+// Generic Tab Switch (공지사항 등 범용 탭)
+function switchTab(e, panelId) {
+  var btn = e.currentTarget || e.target;
+  var container = btn.closest('.tab-container');
+  if (!container) return;
+  container.querySelectorAll('.tab-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  container.querySelectorAll('.tab-panel').forEach(function(p) {
+    p.style.display = 'none';
+  });
+  btn.classList.add('active');
+  var panel = document.getElementById(panelId);
+  if (panel) panel.style.display = 'block';
+}
+
+function toggleSection(id) {
+  const sec = document.getElementById(id);
+  sec.classList.toggle('collapsed');
+}
+
+// Smooth scroll to section
+function goToSection(e, id) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.remove('collapsed');
+    setTimeout(() => {
+      const navHeight = document.getElementById('main-nav').offsetHeight;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - navHeight - 4;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }, 50);
+  }
+  document.querySelectorAll('nav li a').forEach(a => a.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+}
+
+// ── 팝업 모달 데이터 ──
+const ARTICLES = {
+
+  /* ─── 전국뉴스 ─── */
+  'news-national': {
+    teaser: `<div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#1B3A6B;font-weight:700;font-size:13px;min-width:18px;">①</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">대법원장 탄핵 추진 속 창원지법 판사회의 "헌법질서 위태롭게 하는 시도 우려"<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">일선 법원 첫 공식 의견. 30일 전국법관대표회의, 12월 4일 전국법원장회의. [경향신문 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">창원지법 판사들은 25일 하반기 정기 전체 판사회의를 열고 "재판을 이유로 한 법관 탄핵 등 권력분립과 헌법질서를 위태롭게 하는 시도에 깊은 우려를 표한다"는 공식 의견을 채택했다. 민주당이 조희대 대법원장 탄핵을 추진하는 가운데 각급 법원 중 처음 나온 입장이다. 민주당 탄핵소추 추진단은 22일 한덕수 전 총리 사건의 판결 내용은 탄핵 사유로 삼지 않고 심리 절차의 하자 등을 사유로 들겠다고 밝혔다. 30일에는 전국법관대표회의, 12월 4일에는 전국법원장회의가 열린다. [경향신문 2026.11.22·11.26·중앙일보 2026.11.23·11.26·조선일보 2026.11.27]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#1B3A6B;font-weight:700;font-size:13px;min-width:18px;">②</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">국정원장 강금실·외교 임웅순·통일 홍익표…외교안보 라인 교체<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">행안 한준호·문체 강유정 후보자도 지명. 위성락 안보실장은 유임. [한겨레 | 11.23]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">이재명 대통령은 23일 국가정보원장 후보자에 강금실 전 법무부 장관, 외교부 장관 후보자에 임웅순 국가안보실 제2차장, 통일부 장관 후보자에 홍익표 전 청와대 정무수석을 지명했다. 행정안전부 장관 후보자에는 한준호 더불어민주당 의원, 문화체육관광부 장관 후보자에는 강유정 수석대변인을 지명했다. 이종석 국정원장과 정동영 통일부 장관이 교체됐고 위성락 국가안보실장은 유임됐다. 강 후보자가 임명되면 첫 여성 국정원장이 된다. [한겨레·동아일보·경향신문 2026.11.23]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#1B3A6B;font-weight:700;font-size:13px;min-width:18px;">③</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">코스피 급락에 18년 만의 증안펀드 가동 준비<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">23일 4,708.54(−3.31%), 25일 4,697.51(−6.2%). 자사주 매수 제한 완화·불법 공매도 감시도. [한겨레 | 11.23]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">정부는 22일 긴급 시장상황점검회의를 열어 증권시장안정펀드 가동 준비와 상장사 자사주 매수 제한 완화, 불법 공매도 집중 감시를 발표했다. 증안펀드 가동 준비는 2008년 글로벌 금융위기 이후 18년 만이다. 미국발 AI 투자 비관론에 코스피는 23일 3.31% 내린 4,708.54로 마감했고 장중 매도 사이드카가 발동됐다. 젠슨 황의 엔비디아 복귀 소식에 24일 5,000선을 되찾았다가 25일 다시 6.2% 급락한 4,697.51로 마감해 10개월여 만의 최저치를 기록했다. [한겨레 2026.11.22·11.24·경향신문 2026.11.23·조선일보 2026.11.26]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#1B3A6B;font-weight:700;font-size:13px;min-width:18px;">④</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">한은 기준금리 3.25%로 인상…올해 3.9%·내년 4.1% 성장 전망<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">하반기 세 번째 인상. 10월 가계대출 금리 5.02%로 2년 11개월 만에 최고. [한겨레 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">한국은행 금융통화위원회는 26일 기준금리를 연 3.00%에서 3.25%로 0.25%포인트 올렸다. 7·8월에 이어 하반기 세 번째 인상으로 2년 만의 최고 수준이다. 한은은 성장률 전망치를 올해 3.3%에서 3.9%로, 내년 2.9%에서 4.1%로 높였다. 앞서 25일 발표된 통계에서 10월 은행권 가계대출 평균 금리는 연 5.02%로 2년 11개월 만에 가장 높았고, 주택담보대출 금리는 14년 7개월 만에 최고였다. [한겨레·동아일보 2026.11.26·경향신문 2026.11.25]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#1B3A6B;font-weight:700;font-size:13px;min-width:18px;">⑤</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">교원 대상 무고성 아동학대 신고 막는다…'정서적 학대' 기준 구체화<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">교육활동·생활지도는 원칙적으로 아동복지법 적용 배제 추진. 경찰은 명백한 무혐의 신속 종결. [경향신문 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">정부는 26일 교원 대상 무고성 아동학대 신고 제도개선 방안을 발표했다. 아동복지법의 '정서적 학대'를 대법원 판례에 따라 정신적 폭력이나 가혹행위 등으로 구체화하고, 교원의 교육활동과 생활지도는 원칙적으로 아동학대 관련법 적용에서 빼도록 법 개정을 추진한다. 경찰은 혐의가 없음이 명백하면 사건을 빨리 끝내고, 공소청도 교육감 의견서가 있고 경찰이 무혐의로 본 사건을 신속히 처리하기로 했다. 2023년 9월부터 올해 8월까지 교원 대상 신고 2,321건 가운데 74%(1,719건)는 교육감이 '정당한 생활지도'라는 의견을 냈다. [경향신문·한겨레 2026.11.26·조선일보 2026.11.28]</div>
+      </div>
+    </div>`,
+    cat: '📰 전국 뉴스 전문 | 2026.11.30',
+    title: '판사회의 탄핵 우려·외교안보 라인 교체·증안펀드·기준금리 인상·교원 무고성 신고 대책',
+    meta: '경향신문·한겨레·조선일보·동아일보·중앙일보 | 2026.11.30 | 전국뉴스 v2.0',
+    badge: '전국',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:10px;">맥락과 의미 중심 | 선정기준: 시의성·영향성·중요성·근접성 | 전국뉴스 v2.0 | 대상 기간 2026.11.22~11.28</p>
+<p><strong>① 대법원장 탄핵 추진 속 창원지법 판사회의 "헌법질서 위태롭게 하는 시도 우려"</strong><br>창원지법 판사들은 25일 하반기 정기 전체 판사회의를 열고 "재판을 이유로 한 법관 탄핵 등 권력분립과 헌법질서를 위태롭게 하는 시도에 깊은 우려를 표한다"는 공식 의견을 채택했다. 민주당이 조희대 대법원장 탄핵을 추진하는 가운데 각급 법원 중 처음 나온 입장이다. 민주당 탄핵소추 추진단은 22일 한덕수 전 총리 사건의 판결 내용은 탄핵 사유로 삼지 않고 심리 절차의 하자 등을 사유로 들겠다고 밝혔다. 30일에는 전국법관대표회의, 12월 4일에는 전국법원장회의가 열린다. [경향신문 2026.11.22·11.26·중앙일보 2026.11.23·11.26·조선일보 2026.11.27]</p>
+<p><strong>② 국정원장 강금실·외교 임웅순·통일 홍익표…외교안보 라인 교체</strong><br>이재명 대통령은 23일 국가정보원장 후보자에 강금실 전 법무부 장관, 외교부 장관 후보자에 임웅순 국가안보실 제2차장, 통일부 장관 후보자에 홍익표 전 청와대 정무수석을 지명했다. 행정안전부 장관 후보자에는 한준호 더불어민주당 의원, 문화체육관광부 장관 후보자에는 강유정 수석대변인을 지명했다. 이종석 국정원장과 정동영 통일부 장관이 교체됐고 위성락 국가안보실장은 유임됐다. 강 후보자가 임명되면 첫 여성 국정원장이 된다. [한겨레·동아일보·경향신문 2026.11.23]</p>
+<p><strong>③ 코스피 급락에 18년 만의 증안펀드 가동 준비</strong><br>정부는 22일 긴급 시장상황점검회의를 열어 증권시장안정펀드 가동 준비와 상장사 자사주 매수 제한 완화, 불법 공매도 집중 감시를 발표했다. 증안펀드 가동 준비는 2008년 글로벌 금융위기 이후 18년 만이다. 미국발 AI 투자 비관론에 코스피는 23일 3.31% 내린 4,708.54로 마감했고 장중 매도 사이드카가 발동됐다. 젠슨 황의 엔비디아 복귀 소식에 24일 5,000선을 되찾았다가 25일 다시 6.2% 급락한 4,697.51로 마감해 10개월여 만의 최저치를 기록했다. [한겨레 2026.11.22·11.24·경향신문 2026.11.23·조선일보 2026.11.26]</p>
+<p><strong>④ 한은 기준금리 3.25%로 인상…올해 3.9%·내년 4.1% 성장 전망</strong><br>한국은행 금융통화위원회는 26일 기준금리를 연 3.00%에서 3.25%로 0.25%포인트 올렸다. 7·8월에 이어 하반기 세 번째 인상으로 2년 만의 최고 수준이다. 한은은 성장률 전망치를 올해 3.3%에서 3.9%로, 내년 2.9%에서 4.1%로 높였다. 앞서 25일 발표된 통계에서 10월 은행권 가계대출 평균 금리는 연 5.02%로 2년 11개월 만에 가장 높았고, 주택담보대출 금리는 14년 7개월 만에 최고였다. [한겨레·동아일보 2026.11.26·경향신문 2026.11.25]</p>
+<p><strong>⑤ 교원 대상 무고성 아동학대 신고 막는다…'정서적 학대' 기준 구체화</strong><br>정부는 26일 교원 대상 무고성 아동학대 신고 제도개선 방안을 발표했다. 아동복지법의 '정서적 학대'를 대법원 판례에 따라 정신적 폭력이나 가혹행위 등으로 구체화하고, 교원의 교육활동과 생활지도는 원칙적으로 아동학대 관련법 적용에서 빼도록 법 개정을 추진한다. 경찰은 혐의가 없음이 명백하면 사건을 빨리 끝내고, 공소청도 교육감 의견서가 있고 경찰이 무혐의로 본 사건을 신속히 처리하기로 했다. 2023년 9월부터 올해 8월까지 교원 대상 신고 2,321건 가운데 74%(1,719건)는 교육감이 '정당한 생활지도'라는 의견을 냈다. [경향신문·한겨레 2026.11.26·조선일보 2026.11.28]</p>
+<p style="font-size:10px;color:#aaa;border-top:1px dashed #eee;padding-top:8px;">전국뉴스 v2.0 | 도메인: 사법·외교안보·금융·교육 | 2026.11.30</p>
+`
+  },
+
+  /* ─── 설악권뉴스 4개 탭 ─── */
+  'news-sokcho': {
+    teaser: `<div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#C8A84B;font-weight:700;font-size:13px;min-width:18px;">①</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">내년 예산안 5,864억 원…업무추진비 20% 깎고 복지·체육시설에 배정<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">올해보다 8.33% 증가. 사회복지 2,341억·문화체육관광 536억. 30일 시정연설, 12월 본회의 의결. [연합뉴스 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">속초시는 2027년도 본예산안 5,864억 원을 시의회에 냈다고 26일 밝혔다. 민선9기 첫 본예산으로 올해보다 8.33% 늘었다. 일반회계는 5,153억 원(10.05% 증가), 특별회계는 711억 원(2.70% 감소)이다. 시는 인건비와 국·도비 보조사업의 시비 부담이 커져 쓸 수 있는 재원이 빠듯하다며 시장·부시장·국장을 포함한 전 부서 업무추진비를 20% 줄였다. 분야별로는 사회복지 2,341억 원(11.75% 증가), 문화체육·관광 536억 원(35.49% 증가)이다. 반다비체육센터·복합교육체육센터 건립과 종합운동장 인조잔디 축구장 조성, 중앙시장 노상주차장 조성 등이 담겼다. 접경지역 지정에 따른 국비 사업은 계속 6개, 신규 3개(안전한 먹는 물 공급체계, 쌍천 제1지하댐 기능 복원, 속초 역세권 기반시설)다. 이병선 시장은 30일 시정연설을 하고, 예산안은 12월 본회의에서 확정된다. [연합뉴스 2026.11.26·신아일보 2026.11.27·엔사이드 2026.11.26]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#C8A84B;font-weight:700;font-size:13px;min-width:18px;">②</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">이병선 시장, 세종 3개 부처 방문…'생활인구 보정수요' 확대 건의<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">행안부·기후에너지환경부·국토부 8개 부서. 국비·특별교부세 250억 원 요청. 24일. [글로벌이코노믹 | 11.24]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">이병선 속초시장은 24일 이양수 국회의원실과 함께 정부세종청사의 행정안전부·기후에너지환경부·국토교통부 8개 부서를 찾아 국비와 특별교부세 250억 원을 요청했다. 행안부에는 지금 인구감소지역에만 적용되는 교부세 '생활인구 보정수요'를 속초 같은 인구활력플러스지역까지 넓혀 달라고 건의했다. 관광객이 늘어 생기는 행정 수요를 교부세 산정에 반영해 달라는 취지다. 기후에너지환경부에는 생활폐기물 소각시설 개·보수(15억 4,000만 원)와 노후 하수관로 정비(66억 원) 사업비 반영을, 국토부에는 춘천~속초 동서고속철도 적기 개통을 위한 연차별 국비 배정을 요청했다. 시에 따르면 이 시장의 중앙 방문은 올해 일곱 번째다. [글로벌이코노믹 2026.11.24·한경일보 2026.11.24]</div>
+      </div>
+    </div>`,
+    cat: '📍 속초 뉴스 전문 | 2026.11.30',
+    title: '내년 예산안 5,864억·업무추진비 20% 감액 / 시장, 세종 3개 부처에 국비 250억 요청',
+    meta: '연합뉴스·신아일보·글로벌이코노믹·한경일보 | 2026.11.30',
+    badge: '속초',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:10px;">수집 매체: 연합뉴스·신아일보·글로벌이코노믹·한경일보 | 2026.11.22~11.28</p>
+<p><strong>① 내년 예산안 5,864억 원…업무추진비 20% 깎고 복지·체육시설에 배정</strong><br>속초시는 2027년도 본예산안 5,864억 원을 시의회에 냈다고 26일 밝혔다. 민선9기 첫 본예산으로 올해보다 8.33% 늘었다. 일반회계는 5,153억 원(10.05% 증가), 특별회계는 711억 원(2.70% 감소)이다. 시는 인건비와 국·도비 보조사업의 시비 부담이 커져 쓸 수 있는 재원이 빠듯하다며 시장·부시장·국장을 포함한 전 부서 업무추진비를 20% 줄였다. 분야별로는 사회복지 2,341억 원(11.75% 증가), 문화체육·관광 536억 원(35.49% 증가)이다. 반다비체육센터·복합교육체육센터 건립과 종합운동장 인조잔디 축구장 조성, 중앙시장 노상주차장 조성 등이 담겼다. 접경지역 지정에 따른 국비 사업은 계속 6개, 신규 3개(안전한 먹는 물 공급체계, 쌍천 제1지하댐 기능 복원, 속초 역세권 기반시설)다. 이병선 시장은 30일 시정연설을 하고, 예산안은 12월 본회의에서 확정된다. [연합뉴스 2026.11.26·신아일보 2026.11.27·엔사이드 2026.11.26]</p>
+<p><strong>② 이병선 시장, 세종 3개 부처 방문…'생활인구 보정수요' 확대 건의</strong><br>이병선 속초시장은 24일 이양수 국회의원실과 함께 정부세종청사의 행정안전부·기후에너지환경부·국토교통부 8개 부서를 찾아 국비와 특별교부세 250억 원을 요청했다. 행안부에는 지금 인구감소지역에만 적용되는 교부세 '생활인구 보정수요'를 속초 같은 인구활력플러스지역까지 넓혀 달라고 건의했다. 관광객이 늘어 생기는 행정 수요를 교부세 산정에 반영해 달라는 취지다. 기후에너지환경부에는 생활폐기물 소각시설 개·보수(15억 4,000만 원)와 노후 하수관로 정비(66억 원) 사업비 반영을, 국토부에는 춘천~속초 동서고속철도 적기 개통을 위한 연차별 국비 배정을 요청했다. 시에 따르면 이 시장의 중앙 방문은 올해 일곱 번째다. [글로벌이코노믹 2026.11.24·한경일보 2026.11.24]</p>
+
+`
+  },
+  'news-goseong': {
+    teaser: `<div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#0D7377;font-weight:700;font-size:13px;min-width:18px;">①</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">내년 예산안 4,933억 원, 올해보다 618억 늘어…농림해양수산 1,015억<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">14.32% 증가. 어촌신활력 126억·송지호 거점관광 80억·반값 농자재 46억. 12월 18일 확정 예정. [노컷뉴스 | 11.27]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">고성군은 2027년도 예산안 4,933억 원을 19일 군의회에 냈다고 27일 밝혔다. 올해 본예산보다 618억 원(14.32%) 많고, 일반회계 4,693억 원·특별회계 240억 원이다. 민선9기 첫 본예산으로, 일반회계에서는 농림해양수산 1,015억 원(21.64%), 사회복지 934억 원(19.91%), 문화·관광 533억 원(11.36%) 순으로 비중이 크다. 주요 사업은 어촌신활력증진 126억 원, 송지호 동해 북부권 거점 관광자원화 80억 원, 고성 든든(반값) 농자재 지원 46억 원, 백촌 자연재해위험 개선지구 정비 40억 원, 청년 공공임대주택 20억 원, 통일전망대 관광명소화 18억 원 등이다. 예산안은 군의회 심의를 거쳐 12월 18일 확정된다. [노컷뉴스 2026.11.27·중부뉴스통신 2026.11.27]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#0D7377;font-weight:700;font-size:13px;min-width:18px;">②</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">평생교육협의회, 향후 5년 평생학습 비전·전략 공유<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">올해 평생학습도시·장애인 평생학습도시 지정. 26일 군청서 기념 제막식. [환경일보 | 11.27]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">고성군은 26일 군청에서 평생교육협의회를 열고 앞으로 5년간의 평생학습 비전과 발전전략을 공유했다. 군은 올해 평생학습도시와 장애인 평생학습도시로 새로 지정됐다. 전략은 연결성·포용성·지역성·순환성을 핵심 가치로 삼아, 평생학습을 교육 사업에 그치지 않고 군민 삶의 질과 지역 발전으로 넓히는 데 초점을 맞췄다. 회의 뒤 군청 본관 1층에서 지정 기념 제막식이 열렸다. 함명준 군수는 이번 지정을 고성 평생교육의 전환점이라고 평가했다. [환경일보 2026.11.27·뉴시스 2026.11.26]</div>
+      </div>
+    </div>`,
+    cat: '📍 고성 뉴스 전문 | 2026.11.30',
+    title: '내년 예산안 4,933억·14.3% 증가 / 평생학습 5개년 비전',
+    meta: '노컷뉴스·중부뉴스통신·환경일보 | 2026.11.30',
+    badge: '고성',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:10px;">수집 매체: 노컷뉴스·중부뉴스통신·환경일보 | 2026.11.22~11.28</p>
+<p><strong>① 내년 예산안 4,933억 원, 올해보다 618억 늘어…농림해양수산 1,015억</strong><br>고성군은 2027년도 예산안 4,933억 원을 19일 군의회에 냈다고 27일 밝혔다. 올해 본예산보다 618억 원(14.32%) 많고, 일반회계 4,693억 원·특별회계 240억 원이다. 민선9기 첫 본예산으로, 일반회계에서는 농림해양수산 1,015억 원(21.64%), 사회복지 934억 원(19.91%), 문화·관광 533억 원(11.36%) 순으로 비중이 크다. 주요 사업은 어촌신활력증진 126억 원, 송지호 동해 북부권 거점 관광자원화 80억 원, 고성 든든(반값) 농자재 지원 46억 원, 백촌 자연재해위험 개선지구 정비 40억 원, 청년 공공임대주택 20억 원, 통일전망대 관광명소화 18억 원 등이다. 예산안은 군의회 심의를 거쳐 12월 18일 확정된다. [노컷뉴스 2026.11.27·중부뉴스통신 2026.11.27]</p>
+<p><strong>② 평생교육협의회, 향후 5년 평생학습 비전·전략 공유</strong><br>고성군은 26일 군청에서 평생교육협의회를 열고 앞으로 5년간의 평생학습 비전과 발전전략을 공유했다. 군은 올해 평생학습도시와 장애인 평생학습도시로 새로 지정됐다. 전략은 연결성·포용성·지역성·순환성을 핵심 가치로 삼아, 평생학습을 교육 사업에 그치지 않고 군민 삶의 질과 지역 발전으로 넓히는 데 초점을 맞췄다. 회의 뒤 군청 본관 1층에서 지정 기념 제막식이 열렸다. 함명준 군수는 이번 지정을 고성 평생교육의 전환점이라고 평가했다. [환경일보 2026.11.27·뉴시스 2026.11.26]</p>
+
+`
+  },
+  'news-inje': {
+    teaser: `<div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#7b4fa6;font-weight:700;font-size:13px;min-width:18px;">①</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">내년 예산안 7,317억 원, 처음 7천억 넘어…관내 버스 전면 무료화 6억<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">올해보다 631억(9.4%) 증가. 역세권 정비·관광시설·공약사업 반영. 12월 확정. [파이낸셜뉴스 | 11.22]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">인제군은 2027년도 본예산안 7,317억 원을 군의회에 냈다고 22일 밝혔다. 올해 본예산 6,685억 원보다 631억 원(9.4%) 많아 처음으로 7천억 원을 넘었다. 민선9기 공약 예산으로 관내 버스 전면 무료화 6억 원, 식품접객업소 식기세척기 지원 2억 5,000만 원, 산후조리비 지원 확대, 군민 인공지능 교육 등이 담겼다. 지역사랑상품권 구매할인 보전 47억 원, 자체·공동체 일자리 37억 원, 영농자재 지원 29억 원, 농어민수당 23억 원도 편성했다. 동서고속화철도 개통에 대비해 인제·원통역 주변 개발 40억 원, 군계획도로 개설 70억 원, 원통천 생태하천 조성 8억 원을 넣었고, 인제형 스마트 워케이션센터 77억 원과 백두대간 네이처스테이 힐링센터 60억 원도 반영했다. 예산안은 군의회 심의를 거쳐 12월 확정된다. [파이낸셜뉴스 2026.11.22]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#7b4fa6;font-weight:700;font-size:13px;min-width:18px;">②</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">인제교육발전자문위원회, (가칭)강원산림과학고 개교 추진 현황 논의<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">26일 인제교육지원청. 2026년 실적·2027년 업무계획도 점검. [내외일보 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">인제교육지원청은 26일 제14회 인제교육발전자문위원회를 열었다. 위원회는 올해 주요업무 추진 실적과 2027년 업무계획, (가칭)강원산림과학고등학교 개교 추진 현황을 논의했다. 회의에는 김영진 도의원과 이수현 군의원 등이 자문위원으로 참석했다. [내외일보 2026.11.26]</div>
+      </div>
+    </div>`,
+    cat: '📍 인제 뉴스 전문 | 2026.11.30',
+    title: '내년 예산안 7,317억·첫 7천억 돌파 / 강원산림과학고 개교 추진 점검',
+    meta: '파이낸셜뉴스·내외일보 | 2026.11.30',
+    badge: '인제',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:10px;">수집 매체: 파이낸셜뉴스·내외일보 | 2026.11.22~11.28</p>
+<p><strong>① 내년 예산안 7,317억 원, 처음 7천억 넘어…관내 버스 전면 무료화 6억</strong><br>인제군은 2027년도 본예산안 7,317억 원을 군의회에 냈다고 22일 밝혔다. 올해 본예산 6,685억 원보다 631억 원(9.4%) 많아 처음으로 7천억 원을 넘었다. 민선9기 공약 예산으로 관내 버스 전면 무료화 6억 원, 식품접객업소 식기세척기 지원 2억 5,000만 원, 산후조리비 지원 확대, 군민 인공지능 교육 등이 담겼다. 지역사랑상품권 구매할인 보전 47억 원, 자체·공동체 일자리 37억 원, 영농자재 지원 29억 원, 농어민수당 23억 원도 편성했다. 동서고속화철도 개통에 대비해 인제·원통역 주변 개발 40억 원, 군계획도로 개설 70억 원, 원통천 생태하천 조성 8억 원을 넣었고, 인제형 스마트 워케이션센터 77억 원과 백두대간 네이처스테이 힐링센터 60억 원도 반영했다. 예산안은 군의회 심의를 거쳐 12월 확정된다. [파이낸셜뉴스 2026.11.22]</p>
+<p><strong>② 인제교육발전자문위원회, (가칭)강원산림과학고 개교 추진 현황 논의</strong><br>인제교육지원청은 26일 제14회 인제교육발전자문위원회를 열었다. 위원회는 올해 주요업무 추진 실적과 2027년 업무계획, (가칭)강원산림과학고등학교 개교 추진 현황을 논의했다. 회의에는 김영진 도의원과 이수현 군의원 등이 자문위원으로 참석했다. [내외일보 2026.11.26]</p>
+
+`
+  },
+  'news-yangyang': {
+    teaser: `<div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#2E75B6;font-weight:700;font-size:13px;min-width:18px;">①</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">'양양군에 무엇이든 물어보세요' 질문 46건…도로·교통·시설 정비 23.9% 최다<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">16~20일 온라인 접수. 군수가 추첨해 답변, 12월 양양소식지에 공개. [뉴스1 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">양양군은 16일부터 20일까지 네이버폼으로 군민 질문을 받은 결과 46건이 들어왔다고 26일 밝혔다. 분야별로는 도로·교통 및 시설 정비가 23.9%로 가장 많았고, 청년·일자리와 관광·축제·문화·체육, 군정 현안·소통이 각각 15.2%였다. 김정중 군수가 캡슐에 담긴 질문을 무작위로 뽑아 직접 답했으며, 답변은 12월 양양소식지에 실린다. [뉴스1 2026.11.26·아주경제 2026.11.26]</div>
+      </div>
+    </div>
+    <div class="news-item" onclick="toggleNewsDetail(this)" style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+      <span style="color:#2E75B6;font-weight:700;font-size:13px;min-width:18px;">②</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;line-height:1.4;color:#1a1a1a;">군의회 행정사무감사…'농어촌기본소득 다음 공모 대응', 국·도비 확보 주문<span class="news-item-arrow" style="float:right;color:#94a3b8;font-size:11px;font-weight:400;">▼</span></div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;">26일 감사. 군은 내년 예산안 편성 때 시범사업 공모에 신청하지 않아. 예산안 4,287억 심의 중. [강원일보 | 11.26]</div>
+        <div class="news-item-detail" style="display:none;font-size:12.5px;color:#334155;line-height:1.6;margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:4px;">양양군의회는 26일 행정사무감사에서 부서별 현안을 따졌다. 고교연 의원은 인구 감소와 지역경제 여건을 들어 양양에도 농어촌기본소득이 필요하다며 다음 공모에서 선정되도록 대응해 달라고 주문했다. 고정순 의원은 간부 공무원이 정부 부처를 찾아 특별교부세와 국·도비를 확보해 달라고 요구했고, 최근배 의원은 농산물 판로 확보를, 전유성 의원은 양양 한우 홍보를 당부했다. 군은 내년 예산안 4,287억 원(올해보다 1.59% 증가)을 편성하면서 정부의 농어촌 기본소득 시범사업 참여를 검토했으나 공모에 신청하지 않았다. 군의회는 12월 16일까지 열리는 제303회 정례회에서 예산안을 심의한다. [강원일보 2026.11.26·11.23·쿠키뉴스 2026.11.20]</div>
+      </div>
+    </div>`,
+    cat: '📍 양양 뉴스 전문 | 2026.11.30',
+    title: '군민 질문 46건, 도로·교통 최다 / 군의회 감사서 \'농어촌기본소득 다음 공모 대응\' 주문',
+    meta: '뉴스1·아주경제·강원일보·쿠키뉴스 | 2026.11.30',
+    badge: '양양',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:10px;">수집 매체: 뉴스1·아주경제·강원일보·쿠키뉴스 | 2026.11.22~11.28</p>
+<p><strong>① '양양군에 무엇이든 물어보세요' 질문 46건…도로·교통·시설 정비 23.9% 최다</strong><br>양양군은 16일부터 20일까지 네이버폼으로 군민 질문을 받은 결과 46건이 들어왔다고 26일 밝혔다. 분야별로는 도로·교통 및 시설 정비가 23.9%로 가장 많았고, 청년·일자리와 관광·축제·문화·체육, 군정 현안·소통이 각각 15.2%였다. 김정중 군수가 캡슐에 담긴 질문을 무작위로 뽑아 직접 답했으며, 답변은 12월 양양소식지에 실린다. [뉴스1 2026.11.26·아주경제 2026.11.26]</p>
+<p><strong>② 군의회 행정사무감사…'농어촌기본소득 다음 공모 대응', 국·도비 확보 주문</strong><br>양양군의회는 26일 행정사무감사에서 부서별 현안을 따졌다. 고교연 의원은 인구 감소와 지역경제 여건을 들어 양양에도 농어촌기본소득이 필요하다며 다음 공모에서 선정되도록 대응해 달라고 주문했다. 고정순 의원은 간부 공무원이 정부 부처를 찾아 특별교부세와 국·도비를 확보해 달라고 요구했고, 최근배 의원은 농산물 판로 확보를, 전유성 의원은 양양 한우 홍보를 당부했다. 군은 내년 예산안 4,287억 원(올해보다 1.59% 증가)을 편성하면서 정부의 농어촌 기본소득 시범사업 참여를 검토했으나 공모에 신청하지 않았다. 군의회는 12월 16일까지 열리는 제303회 정례회에서 예산안을 심의한다. [강원일보 2026.11.26·11.23·쿠키뉴스 2026.11.20]</p>
+
+`
+  },
+
+  /* ─── 풍향계 ─── */
+  'punghyang': {
+    cat: '풍향계 — 5대 신문 사설 흐름 소개 | 2026.11.30',
+    title: '대법원장 탄핵·외교안보 개각·교육부 장관 사퇴·여야 내홍, 다섯 신문이 모두 다뤄',
+    meta: '조선일보·동아일보·중앙일보·한겨레·경향신문 | 풍향계 v4.2 | 2026.11.30',
+    badge: '언론흐름',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:14px;">분석 기간: 2026.11.23(월)~11.28(토) | 풍향계 v4.2 | 분석 매체: 조선일보·동아일보·중앙일보·한겨레·경향신문(5대 종합일간지)</p>
+
+<p><strong>【1단계 — 신문별 주장】</strong><br>
+조선일보는 민주당이 사흘 새 탄핵 사유를 세 번 바꿨고 추진단장조차 사유 하나하나는 중대하지 않다고 했다며, 직무정지로 대법원장의 인사권을 묶으려는 탄핵이라고 비판했다. 떳떳하다면 의원직을 걸라고 했고, 판사들의 '헌법 훼손' 경고와 여당 중진들의 우려를 들어 탄핵 시도를 멈추라고 했다. 증시 급락은 레버리지 ETF 도입과 국민연금 리밸런싱 유예처럼 주식 매수를 부추긴 정책의 후폭풍이라며, 증안펀드 같은 응급처치보다 개인의 레버리지(빚투) 위험부터 관리하라고 했다. 법무·행안장관 후보자 인선과 검찰총장 구인난도 공소취소를 겨냥한 무리수라고 봤다.<br><br>
+동아일보는 대법원장이 탄핵으로 물러난 전례가 없고 임기도 얼마 남지 않았다며, 무리한 탄핵에 이재명 대통령이 제동을 걸라고 했다. 최교진 장관 사퇴를 계기로는 정부가 입시에 과도하게 개입해 온 관행을 버리고 대학에 학생 선발권을 돌려주는 방향으로 대입제도를 고치자고 했다. 여야 지지율이 두 달 가까이 제자리인 것은 당 안팎에서 상대에게 손가락질만 하는 '제로섬 정치' 탓이라고 짚었다. 국회의 71조 9,000억 원 예산 증액 요구는 묻지 마 증액이라고 비판했고, 중국과의 기술 속도전에서 밀리지 않도록 진입·노동 규제를 풀라고 했다.<br><br>
+중앙일보는 탄핵 강행이 사실상 재판 불복이며, 사유가 부족한데도 직무를 정지시켜 실익을 챙기려는 것은 명백한 권한 남용이라고 했다. 증시 폭락에는 정부가 국민연금 비중 확대와 레버리지 ETF로 투자를 부추기고도 반성이 없다며, 증안펀드를 쓴다면 규모와 속도가 압도적이어야 하고 반도체 특수에 기댄 확장재정도 다시 짜라고 했다. 여권이 추천하고 대통령이 임명하는 조작기소 특검은 공정성 시비를 피할 수 없다고 했다. 정년을 일률적으로 늘리면 청년 고용이 더 얼어붙는다며 일본처럼 자율적·점진적으로 설계하자고 했고, 국정원장 후보자에게는 부족한 방첩·사이버 안보 전문성을 어떻게 채울지 답하라고 했다.<br><br>
+한겨레는 30일 전국법관대표회의를 앞두고 '사법부 독립'을 외치는 판사들에게, 계엄 때 침묵하고 내란 사건에서 납득하기 어려운 판결을 낸 데 대한 자성부터 하라고 했다. 이상민·박성재 전 장관 상고심은 국민 눈높이에 맞게 판결하라고 했다. 증안펀드는 지수를 지키는 데가 아니라 시장의 거래 기능이 크게 약해졌을 때만 쓰는 미봉책이라며, 금융투자소득세 도입 등 투자자 보호 중심으로 제도를 고치라고 했다. 국교위에는 서·논술형과 절대평가를 담은 대입 개편 논의를 서두르라고 했고, 국정원장 후보자에게 '친중·반미' 딱지를 붙이는 공세는 국익에 도움이 안 된다고 했다.<br><br>
+경향신문은 판결 때문에 대법원장을 탄핵하면 재판 독립 침해 소지가 크고, 인사권을 멈추려 소추부터 하자는 주장은 사법부 길들이기 선례가 될 수 있다며 민주당에 냉정해지라고 했다. 동시에 판사들에게는 계엄 직후 침묵한 '조희대 코트'의 책임과 사법 신뢰 훼손에 대한 성찰도 함께 하라고 했다. 증안펀드 가동 준비는 필요하지만 최후의 보루여야 한다며, 무리한 주가 부양보다 반도체 편중 완화와 자본시장 신뢰를 다지라고 했다. 공소취소를 지휘하지 않겠다고 답하지 않은 법무장관 후보자와 공청회 없이 처리 중인 언론4법, 12·3 2주년에 장외집회를 검토하는 국민의힘 대표의 이중잣대도 비판했다.</p>
+
+<div class="chart-wrap" style="margin-top:14px;">
+<div class="chart-title">📊 핵심어 매트릭스</div>
+<table style="width:100%;font-size:11.5px;border-collapse:collapse;">
+<tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:6px 4px;">의제</th><th style="padding:6px 4px;">조선</th><th style="padding:6px 4px;">동아</th><th style="padding:6px 4px;">중앙</th><th style="padding:6px 4px;">한겨레</th><th style="padding:6px 4px;">경향</th></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">조희대 대법원장 탄핵 추진·판사회의 반발</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">국정원장·외교·통일 장관 교체</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">교육부 장관 사퇴·시험·입시제도 개편</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">여야 내홍(국힘 징계 개입 의혹·민주 계파 갈등)</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">증시 급락·증안펀드·AI 약세장</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🟡</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">내년 예산안·미래대응기금</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🟡</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">기준금리 인상·가계대출 금리</td><td style="text-align:center;">—</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🟡</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">조작기소 특검·공소취소 논란</td><td style="text-align:center;">🔴</td><td style="text-align:center;">—</td><td style="text-align:center;">🔴</td><td style="text-align:center;">—</td><td style="text-align:center;">🔴</td></tr>
+<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 4px;">교원 대상 무고성 아동학대 신고 대책</td><td style="text-align:center;">🔴</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td></tr>
+<tr><td style="padding:6px 4px;">북한 전술핵 공개·북미 거래 우려</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🔴</td><td style="text-align:center;">🟡</td><td style="text-align:center;">—</td></tr>
+</table>
+<div class="chart-source">🔴 집중적으로 다룸 · 🟡 일부·간접 언급 · — 이번 주 다루지 않음</div>
+</div>
+
+<p style="margin-top:14px;"><strong>【3단계 — 갈린 지점】</strong><br>
+<strong>① 대법원장 탄핵, 누구의 책임을 먼저 물어야 하나:</strong> 조선·중앙·동아는 사유가 중대하지 않은데 직무정지를 노린 탄핵이라며 멈추라고 했다. 조선은 의원직을 걸라고, 중앙은 권한 남용이자 재판 불복이라고, 동아는 대통령이 제동을 걸라고 했다. 경향도 사법부 길들이기 선례를 걱정하며 민주당에 냉정해지라고 했다. 반면 한겨레는 탄핵의 옳고 그름보다 판사들이 '사법부 독립'을 말하기 전에 자성하라는 데 무게를 뒀고, 경향도 '조희대 코트'의 책임과 성찰을 함께 주문했다. 탄핵 자체를 문제 삼는 쪽과 사법부의 책임을 함께 따지는 쪽으로 강조점이 나뉘었다.<br>
+<strong>② 증시 급락, 증안펀드를 어떻게 쓸까:</strong> 중앙은 정부의 반성을 요구하면서 증안펀드를 쓴다면 규모와 속도가 압도적이어야 한다고 했다. 조선은 증안펀드를 응급처치로 보고 개인의 레버리지(빚투) 위험부터 관리하라고 했다. 한겨레는 거래 기능이 크게 약해졌을 때만 예외적으로 쓰라며 투자자 보호 제도 개선을, 경향은 최후의 보루로 남기고 무리한 개입을 말라고 했다. 매수를 부추긴 정책의 책임을 묻는 데는 조선·중앙이, 시장 구조와 제도 개선에는 한겨레·경향이 무게를 뒀다.<br></p>
+
+<p style="margin-top:14px;"><strong>【4단계 — 아무도 묻지 않은 질문】</strong><br>
+<strong>정부가 검토 중인 '14세 미만 SNS 가입 제한', 우리 집 아이는 지금 어떻게?</strong> <span style="font-size:11px;color:#8B4513;font-weight:700;">[생활형]</span><br>
+<strong>· 무엇이 빠졌나:</strong> 이번 주 신문들은 교원 대상 무고성 아동학대 신고 대책과 내신 부정행위 징계 같은 학교 문제를 다뤘다. 그러나 정부와 국회가 논의 중인 만 14세 미만 청소년의 SNS 가입 제한을 다룬 사설은 검토한 사설 86편 범위에서 확인되지 않았다.<br>
+<strong>· 왜 중요한가:</strong> 제한 방식에 따라 부모 동의만으로 가입을 허용할지, 나이를 확인하려고 어떤 개인정보를 내야 할지가 달라진다. 자녀를 둔 가정의 일상과 바로 맞닿은 문제다.<br>
+<strong>· 확인된 사실:</strong> 전국지표조사(11.23~25)에서 만 14세 미만의 SNS 가입 제한에 57%가 찬성, 35%가 반대했다. 만 14세 미만 자녀가 있는 응답자의 찬성은 73%였다. 방송미디어통신위원회는 가입 제한과 연령 확인 의무화, 부모 동의 시 예외 허용 등을 검토해 내년 상반기까지 방안을 내놓을 계획이고, 국회에는 관련 법안 9건이 계류 중이다(11월 초 보도).<br>
+<strong>· 지금 할 수 있는 일:</strong> 지금도 만 14세 미만의 개인정보를 처리하려면 법정대리인 동의가 필요하고, 인스타그램·틱톡 등은 약관상 국내 만 14세 미만의 가입을 받지 않는다. 보호자는 자녀 계정의 가입 여부와 휴대전화의 자녀 보호 설정을 함께 점검해 볼 수 있다.<br>
+<strong>· 제안:</strong> 방미통위가 공론화 일정을 미리 공개해 학부모와 청소년이 의견을 낼 통로를 알려 주면 좋겠다.<br>
+<strong>· 남는 질문:</strong> 찬성 47%·반대 46%로 팽팽한 18~29세처럼 당사자에 가까운 세대가 걱정하는 연령 확인과 개인정보 수집 문제는 어떻게 풀 것인가.<br>
+<span style="font-size:10.5px;color:#999;">확인 출처: 전국지표조사 제193호(2026.11.23~25, 찬반·자녀 유무별) · 서울파이낸스(2026.11.04, 내년 상반기 방안·계류 법안 9건) · 매일신문(2026.11.08, 연령 확인 의무화·부모 동의 예외 검토) · 뉴시스(2026.07.18, 법정대리인 동의·플랫폼 약관상 14세 제한) · 일반 기사에는 정부 검토 내용이 보도됨</span></p>
+
+<p style="margin-top:14px;">【이번 주 사자성어 — 反求諸己(반구저기) 선정 이유】<br>
+이번 주 신문들은 대법원장 탄핵을 두고 정치권에 멈추라고 하면서도(조선·중앙·동아·경향), 판사들에게는 '사법부 독립'을 말하기 전에 자성하라고 요구했다(한겨레·경향). 증시 급락에는 투자를 부추긴 정부부터 반성하라고 했고(조선·중앙), 여야에는 서로 손가락질만 한다고 꾸짖었다(동아). 남을 탓하기 전에 자신부터 돌아보라는 뜻에서 이 성어를 골랐다.</p>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;margin-top:10px;font-size:12px;color:#475569;">
+反求諸己(반구저기) | 反(반 / 돌이키다)·求(구 / 구하다, 찾다)·諸(저 / ~에서)·己(기 / 자기) — 일이 뜻대로 되지 않으면 남을 탓하지 말고 그 까닭을 자신에게서 찾는다는 뜻 | 출전: 『맹자(孟子)』 「공손추 상(公孫丑 上)」에서 어진 사람을 활 쏘는 사람에 빗대 '쏘아서 맞지 않으면 나를 이긴 사람을 원망하지 않고 돌이켜 자기에게서 찾을 뿐이다(發而不中 不怨勝己者 反求諸己而已矣)'라고 한 대목. 「이루 상(離婁 上)」에도 '행하여 얻지 못함이 있으면 모두 돌이켜 자기에게서 찾는다(行有不得者 皆反求諸己)'는 말이 나온다<br>
+※ 사자성어는 해당 주 풍향계 분석 내용을 바탕으로 선정하며, 특정 진영을 겨냥하지 않습니다.
+</div>
+
+<p style="font-size:10px;color:#aaa;margin-top:14px;border-top:1px dashed #eee;padding-top:8px;">방법론: 조선(18)·동아(18)·중앙(16)·한겨레(17)·경향(17) 5대 종합일간지 사설 원문(2026.11.23~11.28 게재분, 전날 저녁 온라인 선공개분 포함, 파일 86건·서로 다른 사설 86편)을 직접 검토했습니다. '아무도 묻지 않은 질문'은 이 86편 원문을 다시 대조해 판정했으며, 일반 기사와 칼럼은 판정 대상에 넣지 않았습니다. 이념 레이블을 붙이지 않고 각 신문의 주장을 있는 그대로 소개하는 것을 원칙으로 합니다. | 풍향계 v4.2 | 2026.11.30</p>`
+  },
+
+  /* ─── 여론동향 ─── */
+  'opinion': {
+    cat: '📊 여론동향 전문 | 한국갤럽 제684호 · NBS 제193호 | 2026.11.30',
+    title: '갤럽 41%/50%·NBS 43%/45% — 대법원장 탄핵, 두 조사 모두 반대가 많아',
+    meta: '한국갤럽 제684호(11.24~26, n=1,000) · NBS 제193호(11.23~25, n=1,000)',
+    badge: '여론',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:14px;">여론동향 | 2026년 11월 4주차 기준 | 한국갤럽 데일리 오피니언 제684호(조사 11.24~26) · 전국지표조사(NBS) 제193호(조사 11.23~25)</p>
+
+<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
+  <div style="background:#fff;border-radius:6px;padding:10px;">
+    <div style="font-size:10px;color:#888;margin-bottom:4px;">직무 긍정 (갤럽)</div>
+    <div style="font-size:28px;font-weight:900;color:#1F7A4D;">41%</div>
+    <div style="font-size:11px;color:#64748b;">11월 3주 40%에서 1%p 상승</div>
+  </div>
+  <div style="background:#fff;border-radius:6px;padding:10px;">
+    <div style="font-size:10px;color:#888;margin-bottom:4px;">국정운영 긍정 (NBS)</div>
+    <div style="font-size:28px;font-weight:900;color:#1F7A4D;">43%</div>
+    <div style="font-size:11px;color:#64748b;">부정 45% · 직전 조사와 비슷</div>
+  </div>
+</div>
+</div>
+
+<p><strong>【① 핵심 수치】</strong><br>
+한국갤럽 데일리 오피니언 제684호(조사 11.24~26, n=1,000, ±3.1%p): 대통령 직무 수행 긍정 41%/부정 50%/의견 유보 9% | 정당 지지도 더불어민주당 37%·국민의힘 30%·조국혁신당 4%·개혁신당 2%·진보당 1%·무당층 26% | 조희대 대법원장 탄핵 찬성 35%·반대 42%·유보 23% | 대법원의 한덕수 판결 '잘된 판결' 31%·'잘못된 판결' 46%.<br>전국지표조사(NBS) 제193호(조사 11.23~25, n=1,000, ±3.1%p): 국정운영 긍정 43%/부정 45%/모름 12% | 정당 지지도 더불어민주당 35%·국민의힘 23%·조국혁신당 3%·개혁신당 2%·진보당 1%·태도 유보 36% | 대법원장 탄핵 찬성 34%·반대 44%·모름 22% | 만 14세 미만 SNS 가입 제한 찬성 57%·반대 35%.</p>
+
+<p><strong>【② 전회차 대비 변화】</strong><br>
+갤럽 직무 긍정률은 직전 조사(11월 3주) 40%에서 41%로, 부정률은 49%에서 50%로 각각 1%p 움직였다. 정당 지지도는 더불어민주당이 36%에서 37%로, 국민의힘이 28%에서 30%로 올라 두 정당 격차가 8%p에서 7%p가 됐다. NBS 국정운영 평가(44%→43%)와 정당 지지도는 직전 조사(11월 2주)와 비슷했다.</p>
+
+<div class="chart-wrap">
+      <div class="chart-title">📉 대통령 직무 긍정률 추이 — 갤럽, 11/4주 41%</div>
+      <svg viewBox="0 0 320 170" role="img" aria-label="대통령 직무 긍정률 갤럽 추이, 10월 2주 37%, 10월 3주 39%, 10월 4주 40%, 10월 5주 39%, 11월 1주 41%, 11월 2주 39%, 11월 3주 40%, 11월 4주 41%" style="width:100%;height:auto;display:block;"><line x1="34" y1="140.0" x2="306" y2="140.0" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="143.0" font-size="9" fill="#94a3b8" text-anchor="end">30</text><line x1="34" y1="111.5" x2="306" y2="111.5" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="114.5" font-size="9" fill="#94a3b8" text-anchor="end">35</text><line x1="34" y1="83.0" x2="306" y2="83.0" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="86.0" font-size="9" fill="#94a3b8" text-anchor="end">40</text><line x1="34" y1="54.5" x2="306" y2="54.5" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="57.5" font-size="9" fill="#94a3b8" text-anchor="end">45</text><line x1="34" y1="26.0" x2="306" y2="26.0" stroke="#e2e8f0" stroke-width="1"/><text x="29" y="29.0" font-size="9" fill="#94a3b8" text-anchor="end">50</text><polyline points="34.0,100.1 72.9,88.7 111.7,83.0 150.6,88.7 189.4,77.3 228.3,88.7 267.1,83.0 306.0,77.3" fill="none" stroke="#1B3A6B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34.0" cy="100.1" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="41.0" y="91.1" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">37%</text><text x="37.0" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/2주</text><circle cx="72.9" cy="88.7" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="72.9" y="79.7" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">39%</text><text x="72.9" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/3주</text><circle cx="111.7" cy="83.0" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="111.7" y="74.0" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">40%</text><text x="111.7" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/4주</text><circle cx="150.6" cy="88.7" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="150.6" y="79.7" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">39%</text><text x="150.6" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">10/5주</text><circle cx="189.4" cy="77.3" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="189.4" y="68.3" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">41%</text><text x="189.4" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/1주</text><circle cx="228.3" cy="88.7" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="228.3" y="79.7" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">39%</text><text x="228.3" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/2주</text><circle cx="267.1" cy="83.0" r="4" fill="#1B3A6B" stroke="#fff" stroke-width="1.5"/><text x="267.1" y="74.0" font-size="10.5" font-weight="700" fill="#1B3A6B" text-anchor="middle">40%</text><text x="267.1" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/3주</text><circle cx="306.0" cy="77.3" r="5" fill="#B03030" stroke="#fff" stroke-width="1.5"/><text x="300.0" y="68.3" font-size="10.5" font-weight="700" fill="#B03030" text-anchor="middle">41%</text><text x="303.0" y="158" font-size="8.5" fill="#64748b" text-anchor="middle">11/4주</text></svg>
+      <div class="chart-source">* 한국갤럽 데일리 오피니언 제684호 | 최근 8주(10월 2주~11월 4주) 연속 조사</div>
+    </div>
+
+<p><strong>【③ 평가 이유】</strong><br>
+갤럽 긍정 평가 이유(긍정 평가자 414명, 가중 기준)는 '외교' 29%, '경제/민생' 10%, '전반적으로 잘한다' 7%, '소통' 5%, '서민 정책/복지' 4% 순이었고, 갤럽은 '외교'가 직전보다 5%p 늘었다고 표시했다. 부정 평가 이유(부정 평가자 499명)는 '경제/민생' 22%, '도덕성 문제/본인 재판 회피' 16%, '부동산 정책' 14%, '전반적으로 잘못한다'·'인사(人事)' 각 5% 순이었다. '경제/민생'(+4%p)·'도덕성'(+3%p)·'인사'(+3%p)가 늘었고, '사법부 압박/흔들기'는 2%였다.</p>
+
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;margin:14px 0;font-size:12px;color:#334155;">
+<strong>【5-1단계 — 풍향계 연계 지표】</strong><br>
+이번 주 다섯 신문이 모두 다룬 대법원장 탄핵과 관련해, 갤럽은 찬성 35%·반대 42%, NBS는 찬성 34%·반대 44%로 두 조사 모두 반대가 7~10%p 많았다. NBS는 당론 채택 전(10월 5주 34%·45%)과 의미 있는 변화가 없다고 밝혔다.
+</div>
+
+<p><strong>【④ 이번 주 현안 문항】</strong><br>
+<strong>계엄·판결 인식:</strong> 갤럽에서 12·3 비상계엄을 '내란'으로 본 응답은 57%로 2월(64%)보다 7%p 낮았고 '내란 아니다'는 31%였다. 대법원의 한덕수 판결은 '잘못된 판결'이 46%로 '잘된 판결'(31%)보다 많았는데, 더불어민주당 지지층은 73%가 '잘못', 국민의힘 지지층은 58%가 '잘됐다'고 답했다.<br><strong>증시:</strong> 갤럽 응답자의 49%가 올해 국내 주식·ETF를 거래하거나 보유했고, 이들 가운데 69%가 '손해를 봤다'고 답했다(8월 3주 40%). 향후 1년 주가 전망은 '오를 것' 37%·'내릴 것' 32%였다.<br><strong>청소년 SNS:</strong> NBS에서 만 14세 미만 자녀가 있는 응답자의 찬성은 73%로, 자녀가 없는 응답자(54%)보다 높았다.</p>
+
+<p><strong>【⑤ 통계적 유의성】</strong><br>
+두 조사의 표본오차는 모두 ±3.1%p(95% 신뢰수준)다. 갤럽 직무 평가의 95% 신뢰구간은 긍정 38~44%·부정 47~53%, 정당 지지도는 더불어민주당 34~40%·국민의힘 27~32%다. NBS 국정운영 평가는 긍정 40~46%·부정 42~48%로 서로 겹친다. 1~2%p 변화는 단정적으로 해석하기 어렵다.</p>
+
+<p><strong>【⑥ 설악권 시사점】</strong><br>
+이번 주 강원 응답자는 갤럽 30명, NBS 강원·제주 43명이어서 지역 수치를 싣지 않는다. 주식 손실과 대출 금리 상승이 겹친 가계 부담이 설악권에서는 어떻게 나타나는지, 직접 근거가 없어 지역 통계로 따로 살펴볼 일이다.</p>
+
+<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:8px 12px;font-size:11px;color:#92400e;margin-top:8px;">
+⚠️ <strong>통계 주의:</strong> 표본오차 ±3.1%p(95% 신뢰수준) | 단일 조사 결과로 단정 금지 | 50사례 미만 지역 세부수치는 인용하지 않음(이번 주 갤럽 강원 30명, NBS 강원·제주 43명) | 두 조사는 조사 방식이 달라 수치를 직접 비교하지 않음
+</div>
+
+<p style="font-size:10px;color:#aaa;margin-top:12px;border-top:1px dashed #eee;padding-top:8px;">한국갤럽 데일리 오피니언 제684호(조사 2026.11.24~26, 1,000명, ±3.1%p, 응답률 10.9%, 접촉률 43.0%) | 한국갤럽조사연구소 자체 조사<br>전국지표조사(NBS) 제193호(조사 2026.11.23~25, 1,000명, ±3.1%p, 응답률 20.3%, 접촉률 27.2%) | 엠브레인퍼블릭·케이스탯리서치·코리아리서치·한국리서치 공동 조사<br>자세한 내용: 한국갤럽 홈페이지(gallup.co.kr) · 전국지표조사 홈페이지(nbsurvey.kr)</p>`
+  },
+
+  /* ─── 시민의 소리 — 사설 ─── */
+  'voice': {
+    cat: '🗣 시민의 소리 — 사설 | 2026.11.30',
+    title: "사계절 관광, 체류를 늘려야 소비가 늡니다",
+    meta: '김준철 편집장 | 설악시민뉴스 제24호 | 2026.11.30',
+    badge: '사설',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:14px;">시민의 소리 | 사설(편집장 집필) | 2026.11.30</p>
+
+<div style="background:#f0f6ff;border:1px solid #b8d4f0;border-radius:6px;padding:8px 12px;margin-bottom:14px;font-size:11px;color:#1B3A6B;">📝 케이스 ② 편집장 직접 제작 — 이번 호는 시민 기고 미수신으로 편집장이 사설을 게재합니다.</div>
+
+<p style="font-weight:800;color:#1B3A6B;font-size:15px;">사설 | 사계절 관광, 체류를 늘려야 소비가 늡니다</p>
+<p>지난해 속초 한 곳에만 외지인 2,600만 명이 다녀갔습니다. 그런데 며칠을 머물렀을까요? 올여름 속초를 찾은 외지인 가운데 숙박한 사람은 네 명 중 한 명꼴이었고, 숙박한 사람도 평균 2.5일을 묵었습니다. 당일치기라면 밥 한 끼, 커피 한 잔이 전부일 수 있습니다. 관광 소비는 결국 체류 시간에 비례합니다. 체류일수를 하루 늘리면 관광 소비는 그만큼 직접 증가합니다.</p>
+<p>속초 단독으로는 1박 2일 콘텐츠가 이미 포화 상태입니다. 고성의 DMZ 평화 관광, 양양의 서핑·청년 문화, 인제의 산악 힐링까지 연결되면 이야기가 달라집니다. 3박 4일 체류형 코스가 만들어지고, 소비도 그만큼 늡니다. 평균 2.5일인 숙박일수를 3.5일 이상으로 늘리는 것, 이것이 설악권 관광 경제의 핵심 과제입니다.</p>
+<p>겨울 비수기를 극복하려면 사계절 콘텐츠가 있어야 합니다. 설경, 빙어, 겨울 바다 — 설악권에는 겨울에도 이야기가 있습니다. 사계절 관광 콘텐츠를 네 곳이 함께 설계하고, 통합 관광 패스로 연결하면 어떨까요. 혼자서는 작은 것이 넷이 모이면 충분히 큰 이야기가 됩니다.</p>
+
+<p style="font-size:10px;color:#aaa;margin-top:10px;">수치 출처: 2025년 속초 외지인 관광객 약 2,600만 명(속초시·고려대 디지털혁신연구센터 분석, 헤럴드경제 2026.03.10) · 2026년 7~8월 속초 외지인 숙박 방문 비율 26.2%·26.6%, 평균 숙박일수 2.52일·2.51일(한국관광 데이터랩, MTN 2026.10.01)</p>
+<div style="background:#fef9e7;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;margin-top:14px;font-size:12px;color:#78350f;">
+📮 시민 기고 환영합니다 → jcjwk54@gmail.com
+</div>
+
+<p style="font-size:12px;color:#888;padding-top:8px;">김준철 편집장 | 설악시민뉴스 제24호 | 2026.11.30</p>`
+  },
+
+  /* ─── 이슈&토론 ─── */
+  'issue24': {
+    cat: '💬 이슈&토론 No.24 | 사회·윤리 | 2026.11.30',
+    title: '기본소득 전면 도입, 한국 사회가 준비됐나',
+    meta: '설악시민뉴스 편집부 | 2026.11.30',
+    badge: '토론',
+    body: `<div style="background:#F5F0E0;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;color:#7a5b00;margin-bottom:10px;display:inline-block;">⚖️ 사회·윤리 — 보편적 안전망 vs. 재정·노동 부담</div>
+<p>인공지능과 자동화로 일자리 구조가 바뀌면서, 소득이나 일자리 여부와 관계없이 모든 사람에게 일정 금액을 정기적으로 주는 기본소득이 다시 거론되고 있습니다. 핀란드는 2017~2018년 실업자 2,000명에게 매달 560유로를 주는 실험을 했고, 국내에서는 경기도가 만 24세 청년에게 연 100만 원의 청년기본소득을 지급해 왔습니다. 강원에서는 고성 등 7개 군이 농림축산식품부의 농어촌 기본소득 시범사업 공모에 신청했고, 결과 발표는 내년 예산이 확정된 뒤로 미뤄졌습니다. 전 국민에게 매달 50만 원을 주면 한 해 300조 원이 넘게 든다는 추산이 있습니다. 전면 도입을 서둘러야 할지, 아직 이른지를 두고 의견이 갈립니다.</p>
+<div style="background:#E8EDF5;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:700;color:#1B3A6B;margin:14px 0 6px;">👍 도입해야 한다</div>
+<p style="background:#EAF5EE;border:1px solid #7DB87D;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.75;">이 입장은 AI와 자동화로 일자리가 줄어드는 시대에, 일을 하든 안 하든 기본 생활을 보장하는 안전망이 필요하다고 봅니다. 지금의 복지는 자격 심사와 행정 비용이 크고 사각지대가 넓어, 모두에게 주는 방식이 행정을 단순하게 하고 빠짐없는 보장을 이룰 수 있다고 말합니다. 받은 사람이 더 나은 일자리를 찾거나 교육·창업에 투자한다는 연구 결과가 있다는 것도 이 입장의 근거입니다.</p>
+<div style="background:#E8EDF5;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:700;color:#1B3A6B;margin:14px 0 6px;">👎 아직 시기상조다</div>
+<p style="background:#FFF0F0;border:1px solid #D97C7C;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.75;">이 입장은 전 국민에게 월 50만 원을 주려면 한 해 300조 원 이상이 들어 재원을 마련하기 어렵다고 봅니다. 기존 복지를 줄여 재원을 만들면 오히려 취약계층 지원이 줄어들 수 있고, 일하지 않아도 소득이 생기면 일하려는 사람이 줄어 생산성이 떨어질 수 있다고 우려합니다. 사회적 합의 없이 전면 도입하면 조세 저항을 부를 수 있다는 것도 이 입장의 논리입니다.</p>
+<div style="background:linear-gradient(135deg,#1B3A6B,#2E75B6);border-radius:8px;padding:14px 16px;color:#fff;margin-top:14px;">
+<div style="font-size:10px;font-weight:700;opacity:.7;margin-bottom:6px;">✏️ 편집자의 관점</div>
+<p style="font-size:13px;line-height:1.75;">한 해를 마무리하며 우리 사회의 안전망을 함께 점검해 봅니다. 모두에게 똑같이 주는 것과 필요한 사람에게 더 주는 것, 어느 쪽이 더 믿을 만한 안전망일까요. <strong style="color:#FFD966;">농어촌 기본소득을 기다리는 이웃, 일자리 변화를 걱정하는 이웃의 생각을 함께 듣고 싶습니다.</strong></p>
+</div>
+<div style="margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;font-size:12.5px;color:#334155;line-height:1.7;">
+🙋 <strong>시민에게 묻습니다:</strong> 매달 50만 원이 통장에 들어온다면 삶이 어떻게 달라질까요? 그 돈이 세금에서 나온다는 것을 알면서도 찬성하시겠습니까?
+</div>
+<div style="margin-top:20px;border-top:2px solid #e2e8f0;padding-top:16px;">
+<div style="font-size:13px;font-weight:700;color:#1a2744;margin-bottom:10px;">📊 기본소득을 전 국민에게 전면 도입해야 한다고 보십니까?</div>
+<div style="display:flex;gap:8px;">
+<button id="vbtn-no24-pro" onclick="castVote('no24','pro',this)" style="flex:1;background:#EAF5EE;border:2px solid #1F7A4D;border-radius:6px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;color:#1F7A4D;">👍 도입해야 한다 <span id="vcnt-no24-pro" style="background:rgba(31,122,77,.15);border-radius:10px;padding:1px 8px;">0</span></button>
+<button id="vbtn-no24-con" onclick="castVote('no24','con',this)" style="flex:1;background:#FFF0F0;border:2px solid #B03030;border-radius:6px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;color:#B03030;">👎 아직 시기상조다 <span id="vcnt-no24-con" style="background:rgba(176,48,48,.15);border-radius:10px;padding:1px 8px;">0</span></button>
+</div>
+<div id="vresult-no24" style="margin-top:8px;font-size:12px;color:#888;">아직 투표 결과가 없습니다 — 첫 투표를 남겨보세요!</div>
+</div>
+<p style="font-size:10px;color:#aaa;margin-top:12px;">도입부: 핀란드 사회보험청(KELA) 기본소득 실험(2017~2018, 25~58세 실업자 2,000명·월 560유로) · 경기도 청년기본소득 · 강원도민일보(2026.11.19, 농어촌 기본소득 공모 결과 발표 연기) · 연 300조 원 이상은 원고 추정치(전 국민 약 5,100만 명×월 50만 원×12개월) · 찬반 논거는 설악시민뉴스 이슈&토론 30주 게재원고 v2</p>`
+  },
+
+  /* ─── 편집자 레터 ─── */
+  'letter': {
+    cat: '✒ 편집자 레터 | 2026.11.30 제24호',
+    title: '남을 탓하기 전에 — 제24호',
+    meta: '김준철 편집장 | 설악시민뉴스 제24호 | 2026.11.30',
+    badge: '레터',
+    body: `<p style="font-size:11px;color:#888;margin-bottom:14px;">설악시민뉴스 제24호 편집자 레터 | 2026.11.30</p>
+<p>설악시민뉴스 제24호를 발행합니다. 지난주 민주당의 대법원장 탄핵 추진을 두고 창원지법 판사들이 일선 법원 가운데 처음으로 공식 입장을 냈고, 대통령은 국정원장과 외교·통일 장관을 바꿨습니다. 코스피는 장중 4,500선까지 밀렸고, 한국은행은 기준금리를 3.25%로 올렸습니다.</p>
+<p>이번 주 풍향계와 여론동향을 나란히 보니, 신문이 탄핵을 바라본 두 갈래가 여론 수치에도 함께 나타났습니다. 조선·중앙·동아·경향은 탄핵을 멈추거나 냉정해지라고 했고, 갤럽(반대 42%·찬성 35%)과 NBS(반대 44%·찬성 34%) 모두 반대가 더 많았습니다. 한편 한겨레·경향이 사법부의 자성을 요구한 것처럼, 갤럽에서 대법원의 한덕수 판결을 '잘못된 판결'로 본 응답도 46%로 '잘된 판결'(31%)보다 많았습니다. 판결이 잘못됐다고 본 응답자 가운데서도 22%는 탄핵에 반대했습니다. 판결에 대한 비판과 탄핵에 대한 반대가 한 사람 안에 함께 있을 수 있다는 뜻입니다. 증시를 다룬 네 신문은 정책 책임과 증안펀드를 따졌는데, 같은 주 갤럽에서 올해 주식·ETF를 거래한 응답자의 69%가 손해를 봤다고 답했고, 대통령 부정 평가 이유 가운데 '경제/민생'은 22%로 4%p 늘었습니다.</p>
+<p>이번 주 사자성어 反求諸己(반구저기)는 일이 뜻대로 되지 않을 때 남을 탓하지 않고 자신에게서 까닭을 찾는다는 뜻입니다. 함께 읽은 마태복음 7장 3절은 형제의 눈 속 티보다 내 눈 속 들보를 먼저 보라고 전합니다.</p>
+<p>이번 호 사설 「사계절 관광, 체류를 늘려야 소비가 늡니다」는 관광객이 하루 더 머물도록 네 시·군이 사계절 콘텐츠와 통합 관광 패스를 함께 설계하자고 제안합니다. 이 주의 문장으로 고른 맹자의 말처럼, 사람이 편히 머물 집을 마련하는 일이 먼저입니다. 이슈&토론 No.24는 이와 별개로 '기본소득 전면 도입, 한국 사회가 준비됐나'를 묻습니다. 고성이 신청한 농어촌 기본소득 시범사업 결과도 내년 예산이 확정된 뒤 나옵니다. 찬반 어느 쪽이든 의견을 들려주십시오.</p>
+<p>다음 제25호(12월 7일)에는 사설 「지역화폐, 소비의 선순환을 만들 수 있습니다」와 이슈&토론 No.25 'AI 도입으로 사라지는 일자리, 국가가 보상해야 하나'를 싣습니다.</p>
+<p style="text-align:right;font-style:italic;color:#1B3A6B;margin-top:16px;">— 편집장 김준철 드림<br>2026.11.30, 제24호</p>`
+  },
+
+};
+
+
+
+
+
+
+/* ── 뉴스 티저 단일소스 렌더링 ──────────────────────
+   ARTICLES[id].teaser → 섹션 placeholder 자동 주입
+   다음 호 제작 시 ARTICLES만 수정하면 티저·모달 동시 반영
+   ──────────────────────────────────────────────── */
+function renderTeasers() {
+  ['news-national','news-sokcho','news-goseong','news-inje','news-yangyang'].forEach(function(id) {
+    var el = document.getElementById('teaser-' + id);
+    if (el && ARTICLES[id] && ARTICLES[id].teaser) {
+      el.innerHTML = ARTICLES[id].teaser;
+    }
+  });
+}
+
+function openModById(id) {
+  const a = ARTICLES[id];
+  if (!a) return;
+  document.getElementById('mod-cat').textContent = a.cat;
+  document.getElementById('mod-title').textContent = a.title;
+  document.getElementById('mod-meta').textContent = a.meta;
+  document.getElementById('mod-badge').textContent = a.badge;
+  document.getElementById('mod-body').innerHTML = a.body;
+  document.getElementById('art-modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  // 이슈 전문 모달에서 기존 투표 상태 복원
+  if (id.startsWith('issue')) {
+    if (typeof showVoteResult === 'function') showVoteResult(id);
+  }
+}
+function closeMod() {
+  document.getElementById('art-modal').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ── [테스트] 전국·설악권 뉴스 항목별 클릭-펼침(아코디언) ──────────
+   news-item 클릭 시 그 안의 news-item-detail만 토글.
+   기존 openModById·전문보기 버튼과는 완전히 별개 기능. ──────── */
+function toggleNewsDetail(el) {
+  const detail = el.querySelector('.news-item-detail');
+  const arrow = el.querySelector('.news-item-arrow');
+  if (!detail) return;
+  const isOpen = detail.style.display === 'block';
+  detail.style.display = isOpen ? 'none' : 'block';
+  if (arrow) arrow.textContent = isOpen ? '▼' : '▲';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMod(); });
+
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const w = bar.style.width; bar.style.width = '0';
+        setTimeout(() => { bar.style.width = w; }, 100);
+      });
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.chart-wrap').forEach(el => observer.observe(el));
+
+// Mobile: collapse all sections by default (except first)
+if (window.innerWidth <= 600) {
+  const sections = ['s-news','s-punghyang','s-opinion','s-voice','s-series','s-letter','s-notice','s-announce'];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('collapsed');
+  });
+}
+
+/* GoatCounter — 방문자 수동 업데이트 방식으로 전환 */
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ── Firebase 초기화 ── */
+(function() {
+  try {
+    var cfg = {
+      apiKey: "AIzaSyCHY5-_H22YgTGAbbp_NMcPE4QjwwwtfwE",
+      databaseURL: "https://eorak-citizen-news-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "eorak-citizen-news",
+      appId: "1:367212604918:web:740d0156bc6043649a2bd7",
+      messagingSenderId: "367212604918"
+    };
+    if (typeof firebase === 'undefined') { throw new Error('Firebase SDK 로드 실패'); }
+    if (!firebase.apps.length) { firebase.initializeApp(cfg); }
+    window._fbDb = firebase.database();
+  } catch (e) {
+    console.warn('Firebase 초기화 실패 — 투표는 로컬 저장으로 대체됩니다:', e);
+    window._fbDb = null;
+  }
+})();
+
+/* ── 찬반 투표 ── */
+
+  /* 투표 실행 — 전역 함수 */
+  function castVote(issueId, side) {
+    var storageKey = 'vote_' + issueId;
+
+    /* 중복 투표 방지 (localStorage) */
+    var already;
+    try { already = localStorage.getItem(storageKey); } catch(e) {}
+    if (!already) {
+      try { already = (window._localVotes || {})[issueId]; } catch(e) {}
+    }
+    if (already) { alert('이미 투표하셨습니다.'); return; }
+
+    /* Firebase transaction으로 누적 */
+    if (window._fbDb) {
+      var ref = window._fbDb.ref('votes/' + issueId + '/' + side);
+      ref.transaction(function(cur) { return (cur || 0) + 1; }, function(err) {
+        if (err) { console.warn('Firebase 투표 오류:', err); _localVoteFallback(issueId, side); }
+      });
+    } else {
+      _localVoteFallback(issueId, side);
+    }
+
+    /* 중복 방지 마킹 */
+    try { localStorage.setItem(storageKey, side); } catch(e) {
+      if (!window._localVotes) window._localVotes = {};
+      window._localVotes[issueId] = side;
+    }
+  }
+
+  /* Firebase 불가 환경 폴백 */
+  function _localVoteFallback(issueId, side) {
+    var countKey = 'vcount_' + issueId;
+    try {
+      var stored = localStorage.getItem(countKey);
+      var counts = stored ? JSON.parse(stored) : {pro:0, con:0};
+      counts[side] = (counts[side] || 0) + 1;
+      localStorage.setItem(countKey, JSON.stringify(counts));
+      renderVote(issueId, counts, side);
+    } catch(e) {}
+  }
+
+  function updateVoteUI(issueId, counts, voted) {
+    var pro = counts.pro || 0;
+    var con = counts.con || 0;
+    var total = pro + con;
+
+    var elPro = document.getElementById('vcnt-' + issueId + '-pro');
+    var elCon = document.getElementById('vcnt-' + issueId + '-con');
+    if (elPro) elPro.textContent = pro;
+    if (elCon) elCon.textContent = con;
+
+    var btnPro = document.getElementById('vbtn-' + issueId + '-pro');
+    var btnCon = document.getElementById('vbtn-' + issueId + '-con');
+    if (btnPro) btnPro.style.opacity = voted === 'pro' ? '1' : '0.5';
+    if (btnCon) btnCon.style.opacity = voted === 'con' ? '1' : '0.5';
+
+    var pct = total > 0 ? Math.round(pro / total * 100) : 0;
+    var resultEl = document.getElementById('vresult-' + issueId);
+    if (resultEl) {
+      resultEl.innerHTML =
+        '<div style="margin-top:10px;">' +
+        '<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin-bottom:6px;">' +
+        '<div style="background:#1F7A4D;width:' + pct + '%;transition:width .4s;"></div>' +
+        '<div style="background:#B03030;flex:1;transition:width .4s;"></div>' +
+        '</div>' +
+        '👍 찬성 ' + pro + '표 (' + pct + '%) &nbsp; 👎 반대 ' + con + '표 (' + (100-pct) + '%) &nbsp; 총 ' + total + '표' +
+        '</div>';
+    }
+  }
+
+  /* 결과 렌더링 */
+  function renderVote(issueId, counts, voted) {
+    var pro = counts.pro | 0;
+    var con = counts.con | 0;
+    var total = pro + con;
+    var proPct = total ? Math.round(pro / total * 100) : 50;
+    var conPct = total ? (100 - proPct) : 50;
+
+    /* 숫자 뱃지 업데이트 */
+    var elPro = document.getElementById('vcnt-' + issueId + '-pro');
+    var elCon = document.getElementById('vcnt-' + issueId + '-con');
+    if (elPro) elPro.textContent = pro;
+    if (elCon) elCon.textContent = con;
+
+    /* 버튼 상태 */
+    var btnPro = document.getElementById('vbtn-' + issueId + '-pro');
+    var btnCon = document.getElementById('vbtn-' + issueId + '-con');
+    if (btnPro) {
+      btnPro.classList.add('voted');
+      btnPro.disabled = false;
+      if (voted === 'pro') btnPro.classList.add('selected');
+    }
+    if (btnCon) {
+      btnCon.classList.add('voted');
+      btnCon.disabled = false;
+      if (voted === 'con') btnCon.classList.add('selected');
+    }
+
+    /* 결과 바 */
+    var resultEl = document.getElementById('vresult-' + issueId);
+    if (resultEl) {
+      resultEl.innerHTML =
+        '<div class="vote-bar-wrap">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">' +
+            '<span style="color:#1F7A4D;">👍 찬성 ' + proPct + '% <small>(' + pro + '명)</small></span>' +
+            '<span style="color:#B03030;">👎 반대 ' + conPct + '% <small>(' + con + '명)</small></span>' +
+          '</div>' +
+          '<div class="vote-bar-track">' +
+            '<div class="vote-bar-fill-pro" style="width:' + proPct + '%;transition:width 0.5s;"></div>' +
+          '</div>' +
+          '<div style="color:#94a3b8;font-size:11px;text-align:center;margin-top:4px;">총 ' + total + '명 참여</div>' +
+        '</div>';
+    }
+  }
+
+  /* 기존 결과 표시 */
+  function showVoteResult(issueId) {
+    var counts = JSON.parse(localStorage.getItem('vcount_' + issueId) || '{"pro":0,"con":0}');
+    var voted  = localStorage.getItem('vote_' + issueId);
+    renderVote(issueId, counts, voted);
+  }
+
+  /* 페이지 로드 시 Firebase에서 실시간 투표 수 복원 */
+  function initVotes() {
+    var ids = ['issue1','issue2','issue3','issue4','no4','no5','no6','no7','no8','no9','no10','no11','no12','no13','no14','no15','no16','no17','no18','no19','no20','no21','no22','no23','no24'];
+    ids.forEach(function(id) {
+      var voted;
+      try { voted = localStorage.getItem('vote_' + id); } catch(e) {
+        voted = (window._localVotes || {})[id];
+      }
+      /* Firebase 실시간 리스너 */
+      if (window._fbDb) {
+        window._fbDb.ref('votes/' + id).on('value', function(snap) {
+          var data = snap.val() || {};
+          var counts = { pro: data.pro || 0, con: data.con || 0 };
+          if (voted || counts.pro > 0 || counts.con > 0) {
+            renderVote(id, counts, voted);
+          }
+        });
+      } else {
+        /* 폴백: localStorage */
+        var counts;
+        try { counts = JSON.parse(localStorage.getItem('vcount_' + id) || '{"pro":0,"con":0}'); }
+        catch(e) { counts = {pro:0, con:0}; }
+        if (voted || counts.pro > 0 || counts.con > 0) {
+          renderVote(id, counts, voted);
+        }
+      }
+    });
+  }
+
+  /* DOM 준비 후 실행 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      renderTeasers();
+      initVotes();
+    });
+  } else {
+    renderTeasers();
+    initVotes();
+  }
+
+  // 공지사항 탭 초기화
+  (function() {
+    var panels = document.querySelectorAll('#s-notice .tab-panel');
+    panels.forEach(function(p, i) {
+      p.style.display = i === 0 ? 'block' : 'none';
+    });
+  })();
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    // 기존 서비스워커 강제 업데이트
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(reg => reg.update());
+    });
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => {
+        reg.update();
+        console.log('SW 등록:', reg.scope);
+      })
+      .catch(err => console.log('SW 실패:', err));
+  });
+}
+</script>
+</body>
+</html>
